@@ -6,8 +6,7 @@ function setUpPortrait(section) {
   const art = section.querySelector('.founder-scene-art');
   const canvas = art.querySelector('canvas');
   const still = art.querySelector('.founder-helmet-still');
-  const controls = section.querySelector('.founder-scene-controls');
-  const scrub = controls.querySelector('input');
+  const toggle = art.querySelector('.founder-helmet-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const trailDuration = 260;
   const maxTrailPoints = 24;
@@ -62,10 +61,8 @@ function setUpPortrait(section) {
 
   function setReveal(value) {
     desired = clamp(value);
-    const percent = String(Math.round(desired * 100));
-    const label = desired === 0 ? 'Portrait' : desired === 1 ? 'Helmet' : `${percent}% helmet`;
-    if (scrub.value !== percent) scrub.value = percent;
-    if (scrub.getAttribute('aria-valuetext') !== label) scrub.setAttribute('aria-valuetext', label);
+    const pressed = String(desired === 1);
+    if (toggle.getAttribute('aria-pressed') !== pressed) toggle.setAttribute('aria-pressed', pressed);
     if (art.dataset.renderer === 'still') {
       const edge = desired === 0 ? 100 : desired === 1 ? 0 : 84 - desired * 69;
       art.style.setProperty('--helmet-clip', `${edge}%`);
@@ -80,10 +77,10 @@ function setUpPortrait(section) {
     requestDraw();
   }
 
-  function showControls(mode) {
+  function enableReveal(mode) {
     art.dataset.renderer = mode;
     art.dataset.interactive = '';
-    controls.hidden = false;
+    toggle.hidden = false;
     setReveal(desired);
   }
 
@@ -94,10 +91,10 @@ function setUpPortrait(section) {
     still.src = new URL('./assets/founder/helmet.webp', import.meta.url);
     try {
       await still.decode();
-      showControls('still');
+      enableReveal('still');
     } catch {
       // The cutout portrait is available independently of the helmet.
-      controls.hidden = true;
+      toggle.hidden = true;
       delete art.dataset.interactive;
     }
   }
@@ -114,7 +111,7 @@ function setUpPortrait(section) {
       }
       resize();
       canvas.hidden = false;
-      showControls('live');
+      enableReveal('live');
       new ResizeObserver(resize).observe(art);
     } catch {
       await fallback();
@@ -204,10 +201,10 @@ function setUpPortrait(section) {
   addEventListener('scroll', clearArtRect, { passive: true });
   addEventListener('resize', clearArtRect, { passive: true });
 
-  scrub.addEventListener('input', () => {
+  toggle.addEventListener('click', () => {
     pointer = null;
     trail = [];
-    setReveal(Number(scrub.value) / 100);
+    setReveal(desired === 1 ? 0 : 1);
   });
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();

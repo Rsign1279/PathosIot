@@ -27,8 +27,8 @@
 
 .founder-scene-title h2 {
   margin: 0;
-  font: 400 clamp(3rem, 6.5vw, 7.25rem)/.88 var(--font-editorial);
-  letter-spacing: -.055em;
+  font: 650 clamp(3rem, 6.5vw, 7.25rem)/.88 var(--font-editorial);
+  letter-spacing: -.01em;
 }
 
 .founder-scene-art {
@@ -68,44 +68,14 @@
 
 .founder-scene-art[data-renderer="still"] .founder-helmet-still { visibility: visible; }
 
-.founder-scene-controls {
+/* Keyboard activation uses the portrait itself, with a focus ring over the art. */
+.founder-helmet-toggle {
   position: absolute;
-  z-index: 3;
-  inset: auto var(--gutter) max(1rem, env(safe-area-inset-bottom)) auto;
-  display: grid;
-  gap: .4rem;
-  width: min(19rem, calc(100% - 2 * var(--gutter)));
-  padding: .7rem .85rem;
-  border: 1px solid #17181323;
-  border-radius: var(--radius-control);
-  background: #f8f8f3f2;
-  color: var(--color-ink);
-}
-
-.founder-scene-controls[hidden] { display: none; }
-
-.founder-scene-controls p {
-  margin: 0;
-  text-align: center;
-  font: 500 var(--text-base)/1.25 var(--font-ui);
-}
-
-.founder-scene-scrub {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .55rem;
-  color: var(--color-text);
-  font: 500 var(--text-xs)/1.2 var(--font-ui);
-}
-
-.founder-scene-scrub input {
-  width: 100%;
-  min-width: 0;
-  height: 2.75rem;
-  margin: 0;
-  cursor: ew-resize;
-  accent-color: #343d3a;
+  inset: 12% 30%;
+  border: 0;
+  padding: 0;
+  background: none;
+  pointer-events: none;
 }
 
 .founder-after {
@@ -129,13 +99,11 @@
   .founder-scene-art {
     width: min(184vw, calc(var(--scene-height) * 1.04), 57rem);
   }
-  .founder-scene-controls { inset-inline: 0; margin-inline: auto; }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
   .founder-scene-title { top: 22%; }
   .founder-scene-title h2 { font-size: clamp(2.45rem, 6vw, 4rem); }
-  .founder-scene-controls { width: min(12rem, 30vw); }
 }
 
 @media (max-width: 640px) {

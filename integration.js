@@ -12,7 +12,7 @@ const groups=[...document.querySelectorAll('[data-planet-story]')].map(element=>
     const unit={element:el,label,top:0,left:0,height:0,start:0,end:0,progress:-1,state:'',pinned:false,focused:false};
     el.classList.add('orbit-unit');unitMap.set(el,unit);return unit;
   });
-  return {element,stage,surface:element.querySelector('.planet-surface'),type:stage.querySelector('.orbit-type'),typeWords:stage.querySelector('.orbit-type-words'),emittedLabel:'',chapters:[...element.querySelectorAll('[data-planet-chapter]')],links:[...element.querySelectorAll('.planet-chapter-links a')],count:stage.querySelector('.planet-chapter-count'),title:stage.querySelector('.planet-chapter-title'),note:stage.querySelector('.planet-chapter-note'),bar:stage.querySelector('.orbit-progress span'),thread:stage.querySelector('.orbit-thread-path'),trace:stage.querySelector('.orbit-surface-trace'),source:stage.querySelector('.orbit-source'),units,finale:element.querySelector('[data-planet-finale]'),bounds:[],top:0,bottom:0,index:-1,signal:.5,base:0,angle:-.45};
+  return {element,stage,surface:element.querySelector('.planet-surface'),type:stage.querySelector('.orbit-type'),typeWords:stage.querySelector('.orbit-type-words'),emittedLabel:'',chapters:[...element.querySelectorAll('[data-planet-chapter]')],links:[...element.querySelectorAll('.planet-chapter-links a')],title:stage.querySelector('.planet-chapter-title'),note:stage.querySelector('.planet-chapter-note'),bar:stage.querySelector('.orbit-progress span'),thread:stage.querySelector('.orbit-thread-path'),trace:stage.querySelector('.orbit-surface-trace'),source:stage.querySelector('.orbit-source'),units,finale:element.querySelector('[data-planet-finale]'),bounds:[],top:0,bottom:0,index:-1,signal:.5,base:0,angle:-.45};
 });
 const motion=matchMedia('(prefers-reduced-motion:reduce)');
 const control=document.getElementById('planetMotion');
@@ -96,7 +96,7 @@ function updateGroup(group,y){
   let index=0;for(let i=0;i<group.bounds.length;i++)if(focus>=group.bounds[i].top)index=i;
   if(atFinale)index=group.chapters.length-1;
   if(group.index!==index){
-    group.index=index;const chapter=group.chapters[index];group.count.textContent=String(index+1).padStart(2,'0')+' / '+String(group.chapters.length).padStart(2,'0');group.title.textContent=chapter.dataset.planetTitle;group.note.textContent=chapter.dataset.planetNote;
+    group.index=index;const chapter=group.chapters[index];group.title.textContent=chapter.dataset.planetTitle;group.note.textContent=chapter.dataset.planetNote;
     group.links.forEach((link,i)=>{if(i===index)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current');});
   }
   const current=group.bounds[index],within=clamp((focus-current.top)/Math.max(1,current.height));

@@ -20,10 +20,6 @@
   --line-strong: rgba(10, 8, 6, 0.16);
   --live: #3f7a4a;
 
-  --font-display: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-
   --col: 800px;
   --wide: 1040px;
   --gutter: 20px;
@@ -169,7 +165,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 }
 .logo { font-size: 17px; line-height: 1; white-space: nowrap; transition: color 0.2s; }
 .logo:hover { color: var(--ink); }
-.logo--serif { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; font-style: italic; }
+.logo--serif { font-family: var(--font-editorial); font-size: 18px; }
 .logo--caps { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
 .logo--caps small { font-size: 8.5px; letter-spacing: 0.22em; font-weight: 500; }
 .logo--heavy { font-weight: 700; font-size: 20px; letter-spacing: -0.03em; }
@@ -241,10 +237,8 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
   font-size: 13.5px; color: var(--muted); white-space: nowrap;
   transition: background 0.25s var(--ease), color 0.25s;
 }
-.step-btn span { font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); transition: color 0.25s; }
 .step-btn:hover { color: var(--ink); }
 .step-btn.is-on { background: var(--ink); color: var(--bg); }
-.step-btn.is-on span { color: var(--gold-light); }
 .device-captions { position: relative; width: 100%; max-width: 620px; height: 3em; text-align: center; }
 .device-caption {
   position: absolute; inset: 0; font-size: 14.5px; color: var(--text);
@@ -493,7 +487,6 @@ body.lightbox-open { overflow: hidden; }
   .device-steps { width: 100%; justify-content: space-between; }
   .device-steps li { flex: 1 1 0; min-width: 0; }
   .step-btn { width: 100%; justify-content: center; padding: 0 4px; font-size: 11.5px; gap: 5px; height: 32px; }
-  .step-btn span { display: none; }
   .device-captions { height: 4.6em; }
   .device-caption { font-size: 13.5px; }
   .logos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 16px; margin-top: 56px; justify-items: center; }
@@ -668,7 +661,6 @@ body { font-size: 18px; }
 .footer-links { font-size: 16px; }
 .footer-fine { font-size: 14px; }
 .step-btn { font-size: 15px; height: 38px; padding: 0 14px; }
-.step-btn span { font-size: 12.5px; }
 .device-caption { font-size: 17px; }
 .device-captions { max-width: 680px; }
 .lightbox-caption span { font-size: 16px; }

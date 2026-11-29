@@ -9,6 +9,11 @@ const originalPath = path.join(__dirname, 'original-page.html');
 if (!fs.existsSync(originalPath)) fs.writeFileSync(originalPath, cp.execFileSync('git', ['show', '6cfb566:index.html'], { cwd: root }));
 let html = fs.readFileSync(originalPath, 'utf8');
 
+// Remove decorative labels while preserving the section headings and screen controls.
+html = html.replace(/^[ \t]*<p class="eyebrow">(?:The software|04 &middot; Hardware in 3D|06 &middot; In the works)<\/p>\r?\n/gm, '');
+html = html.replace(/(<p class="eyebrow">)\d{2} &middot; /g, '$1');
+html = html.replace(/(<button\b[^>]*class="step-btn [^"]*"[^>]*>)<span>\d{2}<\/span>/g, '$1');
+
 const groups = [
   { id:'planet-understanding', label:'A world beneath the surface', number:'01', chapters:[
     ['impact','Built with people','The people who move the work forward.'],
@@ -33,7 +38,7 @@ const stage = group => `<aside class="planet-stage" aria-label="${group.label}">
     <svg class="orbit-type" viewBox="0 0 1000 1000" aria-hidden="true"><defs><clipPath id="${group.id}-type-clip"><circle cx="500" cy="500" r="496"/></clipPath><path id="${group.id}-type-path" d="M-60 530 Q500 420 1060 530"/></defs><g clip-path="url(#${group.id}-type-clip)"><text><textPath class="orbit-type-words" href="#${group.id}-type-path" startOffset="-1000"></textPath></text></g></svg>
   </div>
   <svg class="orbit-thread" aria-hidden="true"><path class="orbit-surface-trace"/><path class="orbit-thread-path"/></svg><span class="orbit-source" aria-hidden="true"></span>
-  <div class="planet-stage-caption"><span class="planet-chapter-count">01 / 06</span><h2 class="planet-chapter-title">${group.chapters[0][1]}</h2><p class="planet-chapter-note">${group.chapters[0][2]}</p></div>
+  <div class="planet-stage-caption"><h2 class="planet-chapter-title">${group.chapters[0][1]}</h2><p class="planet-chapter-note">${group.chapters[0][2]}</p></div>
 </aside>`;
 
 for (const group of groups) {
@@ -60,6 +65,7 @@ hardware=hardware.replace('class="prototype"','class="prototype hw-experience" d
 let chapterIndex=0;
 hardware=hardware.replace(/<article class="hw-chapter[^\"]*"/g,tag=>tag+` data-hw-current="${chapterIndex++===0}"`);
 hardware=hardware.replace('id="hwHud" aria-live="polite"','id="hwHud" aria-live="off"');
+hardware=hardware.replace(/^[ \t]*<span class="hw-file">[^\n]*<\/span>\r?\n/m, '');
 hardware=hardware.replace('Loading the 3D model…','Preparing the guided visual…');
 hardware=hardware.replace('Back to the film','Back to walkthrough');
 hardware=hardware.replace('<a class="hw-skip" href="#product">Skip to the build &darr;</a>','<a class="hw-skip" href="#product" aria-label="Skip to the build"><span class="hw-skip-label">Skip to the build &darr;</span><span class="hw-skip-short" aria-hidden="true">Skip</span></a>');
@@ -81,7 +87,7 @@ html=html.slice(0,hardwareStart)+hardware+html.slice(hardwareEnd);
 html=html.replace(/    <link rel="preconnect" href="https:\/\/fonts\.[^\n]+\n/g,'');
 html=html.replace(/    <link href="https:\/\/fonts\.googleapis[^\n]+\n/g,'');
 html=html.replace(/    <link rel="stylesheet" href="(?:styles|prototype|field|play|story|system|film|flow|editorial)\.css">\r?\n/g,'');
-html=html.replace('    <script type="importmap">', '    <link rel="preload" href="assets/fonts/figtree-latin-variable.woff2" as="font" type="font/woff2" crossorigin>\n    <link rel="preload" href="assets/fonts/eb-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>\n    <link rel="stylesheet" href="integrated.css">\n\n    <script type="importmap">');
+html=html.replace('    <script type="importmap">', '    <link rel="preload" href="assets/fonts/hanken-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>\n    <link rel="preload" href="assets/fonts/big-shoulders-latin-variable.woff2" as="font" type="font/woff2" crossorigin>\n    <link rel="stylesheet" href="integrated.css">\n\n    <script type="importmap">');
 html=html.replace('<body>', '<body class="integrated-page">');
 html=html.replace('<div class="menu" id="navLinks">','<button class="planet-motion" id="planetMotion" type="button" aria-pressed="false" aria-label="Pause the planet animation"><span aria-hidden="true">Ⅱ</span><span class="planet-motion-label">Pause planet</span></button>\n            <div class="menu" id="navLinks">');
 html=html.replace(/<video class="hero-video"([^>]*)autoplay ([^>]*)preload="auto"/, '<video class="hero-video"$1$2preload="none"');
@@ -108,15 +114,8 @@ const portraitScene=`    <section id="founder-portrait" class="founder-scene" ar
             <img class="founder-scene-photo" src="assets/founder/portrait.webp" width="1280" height="1000" alt="Rahul Viswanath in a grey suit and black tie." loading="lazy" decoding="async">
             <img class="founder-helmet-still" width="800" height="1000" alt="" aria-hidden="true">
             <canvas aria-hidden="true" hidden></canvas>
+            <button class="founder-helmet-toggle" type="button" aria-label="Helmet reveal" aria-pressed="false" hidden></button>
         </figure>
-        <div class="founder-scene-controls" hidden>
-            <p>Drag across the portrait</p>
-            <div class="founder-scene-scrub">
-                <span aria-hidden="true">Portrait</span>
-                <input type="range" min="0" max="100" value="0" aria-label="Helmet reveal" aria-valuetext="Portrait">
-                <span aria-hidden="true">Helmet</span>
-            </div>
-        </div>
     </section>`;
 html=html.slice(0,faqStart)+portraitScene+'\n<div class="founder-after planet-content">\n'+html.slice(faqStart,faqEnd)+'\n</div>'+html.slice(faqEnd);
 html=html.replace('    <script type="module" src="integration.js"></script>', '    <script type="module" src="integration.js"></script>\n    <script type="module" src="founder-helmet.js"></script>');
@@ -124,7 +123,7 @@ html=applyBrand(html);
 fs.writeFileSync(path.join(root,'index.html'),html);
 require('./sync-hardware-page.cjs').syncHardwarePage(html);
 
-const sheets=['styles.css','prototype.css','field.css','play.css','story.css','system.css','film.css','flow.css','editorial.css','integration.css','brand.css','design-tokens.css','ui-system.css','compact-layout.css','hardware-experience.css','media-controls.css','founder-helmet.css'];
+const sheets=['styles.css','prototype.css','field.css','play.css','story.css','system.css','film.css','flow.css','editorial.css','integration.css','brand.css','fonts.css','design-tokens.css','ui-system.css','compact-layout.css','hardware-experience.css','media-controls.css','founder-helmet.css'];
 const css=sheets.map(name=>`\n/* ${name} */\n`+prepareStylesheet(fs.readFileSync(path.join(root,name),'utf8'))).join('\n');
 fs.writeFileSync(path.join(root,'integrated.css'),css);
 console.log(`Restored all 19 original sections. Scoped the planet to ${groups.reduce((n,g)=>n+g.chapters.length,0)} requested sections in two passages. One CSS request; ${Buffer.byteLength(css)} bytes before compression.`);

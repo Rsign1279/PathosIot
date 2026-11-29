@@ -153,7 +153,7 @@
 .solution .feat:hover { transform: none !important; }
 .solution .feat .feat-viz { transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
 .solution .feat:hover .feat-viz { transform: translateY(-4px); }
-.solution .feat h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 400; letter-spacing: -0.01em; }
+.solution .feat h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; }
 .solution .feat-more { color: var(--gold) !important; }
 .solution .feat:hover .feat-more { color: var(--ink) !important; }
 
@@ -168,20 +168,20 @@
 .sig-card[aria-pressed="true"]::after { transform: scaleX(1); }
 .sig-card[aria-pressed="true"] { box-shadow: none !important; }
 .sig-card:hover h3.title-2 { color: var(--gold) !important; }
-.sig-card h3.title-2 { font-family: var(--font-serif); font-size: 24px; line-height: 28px; font-weight: 400; }
+.sig-card h3.title-2 { font-family: var(--font-serif); font-size: 24px; line-height: 28px; font-weight: 600; }
 
 /* Pipeline: steps along one rule; the active step's bar runs along it. */
 .pipeline > li.sys-panel { position: relative; }
 .pipeline > li.sys-panel .step-bar { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--gold) !important; }
 .pipeline > li.sys-panel:not(:first-child) .step-bar { left: 0; }
-.pipeline > li.sys-panel h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 400; }
+.pipeline > li.sys-panel h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 600; }
 #ai .sys-note {
   max-width: 680px; margin: var(--sp-500) auto 0; padding: 0 0 0 var(--sp-300);
   border: 0; border-left: 2px solid var(--gold); border-radius: 0; background: none; box-shadow: none;
 }
 
 /* MVP 2 */
-#pathos-iot .sys-panel h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 400; }
+#pathos-iot .sys-panel h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 600; }
 
 /* ---------- Partners ---------- */
 .partners-section .partner-rows {
@@ -189,7 +189,7 @@
   gap: 0 var(--sp-500); border-top: 1px solid var(--rule-strong);
 }
 .partners-section .partner-rows > li { padding: var(--sp-300) 0; border-bottom: 1px solid var(--rule); }
-.partners-section .partner-rows h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 400; }
+.partners-section .partner-rows h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 600; }
 .partners-section .press-strip .shot {
   background: none; border: 0; border-radius: 18px; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(210, 175, 112, 0.5), 0 28px 50px -30px rgba(20, 12, 6, 0.55);
@@ -204,14 +204,14 @@
 .problem .problem-point {
   padding: var(--sp-300) 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; box-shadow: none;
 }
-.problem .problem-point h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 400; }
+.problem .problem-point h3.title-2 { font-family: var(--font-serif); font-size: 26px; line-height: 30px; font-weight: 600; }
 
 /* ---------- Parts table ---------- */
 #sensors .sensor-table { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 #sensors .sensor-row { border-radius: 0 !important; border-bottom: 1px solid var(--rule) !important; padding-left: 0 !important; padding-right: 0 !important; }
 #sensors .sensor-row:hover:not(.sensor-row--head) { background: none !important; }
 #sensors .sensor-row--head { background: none !important; border-bottom: 1px solid var(--rule-strong) !important; color: var(--muted) !important; }
-#sensors .sensor-row h3.title-3 { font-family: var(--font-serif); font-size: 22px; line-height: 28px; font-weight: 400; }
+#sensors .sensor-row h3.title-3 { font-family: var(--font-serif); font-size: 22px; line-height: 28px; font-weight: 600; }
 #sensors .parts-foot { padding-left: 0; padding-right: 0; border-top: 0; }
 
 /* ---------- Roadmap timeline (light) ---------- */
@@ -221,12 +221,12 @@
 .journey-section .log-panel li.is-next:not(.is-reached)::before { box-shadow: inset 0 0 0 2px var(--rule-strong) !important; }
 .journey-section .log-panel li:has(+ li.is-next)::after,
 .journey-section .log-panel li.is-next::after { background: var(--rule) !important; }
-.journey-section .log-panel h3.title-2 { font-family: var(--font-serif); font-size: 24px; line-height: 28px; font-weight: 400; }
+.journey-section .log-panel h3.title-2 { font-family: var(--font-serif); font-size: 24px; line-height: 28px; font-weight: 600; }
 
 /* ---------- Workshops ---------- */
 #workshops .ws-list { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--rule-strong); }
 #workshops .ws-list > li { border-radius: 0; background: none; border-bottom: 1px solid var(--rule); padding-left: 0; padding-right: 0; }
-#workshops .ws-list h3.title-2 { font-family: var(--font-serif); font-size: 24px; line-height: 28px; font-weight: 400; }
+#workshops .ws-list h3.title-2 { font-family: var(--font-serif); font-size: 24px; line-height: 28px; font-weight: 600; }
 
 /* ---------- How it works ---------- */
 .how .how-step { background: none !important; border: 0 !important; border-radius: 0 !important; border-top: 1px solid var(--rule) !important; box-shadow: none !important; transform: none !important; padding-left: 0 !important; }
@@ -244,7 +244,7 @@
 .faq .faq-item { border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; box-shadow: none; }
 .faq .faq-item summary { padding-left: 0; padding-right: 0; }
 .faq .faq-item .faq-a { padding-left: 0; padding-right: 0; }
-.faq .faq-item summary .title-2 { font-family: var(--font-serif); font-size: 24px; line-height: 30px; font-weight: 400; }
+.faq .faq-item summary .title-2 { font-family: var(--font-serif); font-size: 24px; line-height: 30px; font-weight: 600; }
 
 /* ---------- Closing band: contact and footer on dark marble ---------- */
 #contact.band {

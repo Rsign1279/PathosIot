@@ -52,7 +52,8 @@ commit `6cfb566` so content preservation is directly auditable.
 
 ## Implementation
 
-- `integration.css`: the new typography, palette, scoped planet layouts,
+- `fonts.css`: the self-hosted Big Shoulders and Hanken Grotesk webfonts.
+- `integration.css`: the palette, scoped planet layouts,
   responsive reading layout, and shared visual refinements.
 - `integrated.css`: the existing styles plus the integration layer in one
   request. Regenerate it after changing a source stylesheet. The build converts
@@ -135,9 +136,9 @@ archived content baseline.
 
 To rebuild the brand assets, install `@resvg/resvg-js` outside this site in
 `../brand-tools`, and install Python `fonttools[woff]`. Then run
-`node deliverables/build-brand.cjs`. The social image outlines the same local
-EB Garamond and Figtree fonts used by the site, rather than relying on host
-fonts. These development dependencies are not shipped to visitors. Rebuild the integrated page with
+`node deliverables/build-brand.cjs`. The social image outlines local EB Garamond
+and Figtree fonts. These development dependencies are not shipped to visitors.
+Rebuild the integrated page with
 `node deliverables/build-integrated.cjs` and auxiliary page branding with
 `node deliverables/apply-brand.cjs`.
 

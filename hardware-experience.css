@@ -1,8 +1,7 @@
 /* Original pinned Blender composition from pathos-landing-tau, with Pathos UI tokens. */
 #prototype.hw-experience{--hw-bg:var(--color-dark);--hw-ink:var(--color-on-dark);--hw-muted:var(--color-on-dark-muted);--hw-accent:var(--color-accent);padding:56px 0 32px;background:var(--color-page);color:var(--color-ink);overflow:visible}
 #prototype .prototype-head{max-width:680px;margin:0 auto 24px;text-align:center}
-#prototype .prototype-head .heading-2{font-family:var(--font-editorial);font-weight:400;line-height:1.05}
-#prototype .prototype-head .eyebrow{color:var(--color-accent-ink)}
+#prototype .prototype-head .heading-2{font-family:var(--font-editorial);font-weight:600;line-height:1.05;letter-spacing:-.01em}
 #prototype .hw-mode-heading{display:grid;justify-items:center;gap:12px;margin-bottom:24px}
 #prototype .hw-mode-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #prototype .hw-mode-tabs [role=tab]{min-height:44px;padding:10px 16px;border:2px solid var(--color-ink);border-radius:var(--radius-pill);background:var(--color-paper);color:var(--color-ink);font:500 1rem/1.3 var(--font-ui);cursor:pointer;box-shadow:none;--focus-color:var(--color-accent-ink);--focus-halo:var(--color-page)}
@@ -14,7 +13,6 @@
 #prototype .hw-track{position:relative;height:1080svh}
 #prototype .hw-stage{--stage-top:max(76px,var(--nav-height));position:sticky;top:var(--stage-top);height:calc(100svh - var(--stage-top) - 16px);min-height:540px;width:calc(100% - 40px);max-width:1320px;margin:0 auto;border:8px solid var(--color-ink);border-radius:24px;overflow:hidden;background:var(--hw-bg);color:var(--hw-ink);box-shadow:none}
 #prototype .hw-bar{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:12px;height:48px;padding:0 18px;background:var(--hw-bg);color:var(--hw-muted);border-bottom:1px solid var(--color-rule-dark);font:400 var(--text-xs)/1.3 var(--font-ui)}
-#prototype .hw-file{color:var(--hw-muted)}
 #prototype .hw-clock{margin-left:auto;color:var(--hw-muted)}
 #prototype .hw-clock span{color:var(--hw-accent)}
 #prototype :is(.hw-play,.hw-scroll,.hw-skip,.hw-360,.hw-orbit-btn,.hw-orbit-exit){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:8px 12px;border:2px solid var(--hw-muted);border-radius:var(--radius-control);background:var(--hw-bg);color:var(--hw-ink);font:500 var(--text-sm)/1.3 var(--font-ui);box-shadow:none;cursor:pointer;white-space:nowrap}
@@ -24,9 +22,8 @@
 #prototype .hw-play svg{display:block;width:14px;height:14px}
 #prototype .hw-360[hidden]{display:none}
 #prototype .hw-view{position:absolute;inset:48px 0 0;height:auto;aspect-ratio:auto;min-height:0;touch-action:pan-y;background:#060607}
-#prototype .hw-hud{--serif:var(--font-editorial);--sans:var(--font-ui)}
 #prototype .hw-hud .hw-chapter>*{opacity:1!important}
-#prototype .hw-title{font-family:var(--font-editorial);font-weight:400;color:var(--hw-ink)}
+#prototype .hw-title{font-family:var(--font-editorial);font-weight:600;color:var(--hw-ink)}
 #prototype .hw-eyebrow{font-family:var(--font-ui);color:var(--hw-accent)}
 #prototype .hw-plate{background:var(--hw-ink);box-shadow:none}
 #prototype .hw-caption,#prototype .hw-line--ink{color:var(--color-ink)}
@@ -50,7 +47,6 @@ html:not(.js) #prototype .hw-mode-heading,html:not(.js) #prototype .hw-play,html
 html:not(.js) #prototype .hw-track{height:auto}
 html:not(.js) #prototype .hw-stage{position:relative;top:0;height:auto;min-height:0}
 html:not(.js) #prototype .hw-view{position:relative;inset:auto;aspect-ratio:16/9;margin-top:48px}
-@media(max-width:1100px){#prototype .hw-file{display:none}}
 @media(max-width:800px){
  #prototype.hw-experience{padding-top:40px}
  #prototype .hw-track{height:980svh}

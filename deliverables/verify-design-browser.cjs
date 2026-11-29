@@ -141,11 +141,12 @@ async function verifyReferencePresentation(browser){
     await page.goto(base,{waitUntil:'load'});await page.evaluate(()=>document.fonts.ready);
     const typography=[];
     for(const [selector,family,weight] of [
-      ['#hero h1','EB Garamond','400'],
-      ['#proof .proof-n','EB Garamond','400'],
-      ['#hero .hero-cta .btn','Figtree','500'],
-      ['#contact .contact-form label','Figtree',null],
-      ['#hwPlay','Figtree',null]
+      ['#hero h1','Big Shoulders','650'],
+      ['#hero .accent--mono','Big Shoulders','650'],
+      ['#proof .proof-n','Big Shoulders','600'],
+      ['#hero .hero-cta .btn','Hanken Grotesk','500'],
+      ['#contact .contact-form label','Hanken Grotesk',null],
+      ['#hwPlay','Hanken Grotesk',null]
     ]){
       const fonts=await renderedFonts(page,selector);
       const style=await page.locator(selector).first().evaluate(el=>({family:getComputedStyle(el).fontFamily,weight:getComputedStyle(el).fontWeight}));

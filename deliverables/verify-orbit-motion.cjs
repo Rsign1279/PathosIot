@@ -118,8 +118,8 @@ async function main(){
       stage.getBoundingClientRect=()=>({left:stage.offsetLeft,top:Math.max(top+64-state.scroll,Math.min(width<=640?80:112,top+groupHeight-64-stage.offsetHeight-state.scroll)),width:width<=640?width-48:440,height:stage.offsetHeight});
       surface.offsetWidth=width<=640?120:300;
       surface.getBoundingClientRect=()=>{const box=stage.getBoundingClientRect();return{left:box.left+(width<=640?8:40),top:box.top+(width<=640?10:80),width:surface.offsetWidth,height:surface.offsetWidth};};
-      const caption=element(),title=element(),note=element(),bar=element(),thread=element(),trace=element(),sourcePoint=element(),type=element(),typeWords=element();
-      const stageNodes={'.planet-chapter-count':caption,'.planet-chapter-title':title,'.planet-chapter-note':note,'.orbit-progress span':bar,'.orbit-thread-path':thread,'.orbit-surface-trace':trace,'.orbit-source':sourcePoint,'.orbit-type':type,'.orbit-type-words':typeWords};
+      const title=element(),note=element(),bar=element(),thread=element(),trace=element(),sourcePoint=element(),type=element(),typeWords=element();
+      const stageNodes={'.planet-chapter-title':title,'.planet-chapter-note':note,'.orbit-progress span':bar,'.orbit-thread-path':thread,'.orbit-surface-trace':trace,'.orbit-source':sourcePoint,'.orbit-type':type,'.orbit-type-words':typeWords};
       stage.querySelector=selector=>stageNodes[selector];
       const chapters=Array.from({length:6},(_,index)=>{const node=element();node.offsetTop=top+64+index*chapterStep;node.offsetLeft=width<=640?24:570;node.offsetHeight=chapterStep;node.dataset={planetTitle:`Group ${groupIndex+1} chapter ${index+1}`,planetNote:`Note ${index+1}`};return node;});
       const units=chapters.flatMap(chapter=>{

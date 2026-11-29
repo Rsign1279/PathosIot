@@ -33,8 +33,6 @@ body { overflow-x: clip; }
   background: linear-gradient(180deg, rgba(15, 12, 10, 0.92), rgba(15, 12, 10, 0.55));
   font-family: var(--font-mono); font-size: 12px; color: #a39787;
 }
-.hw-file { display: inline-flex; align-items: center; gap: 8px; }
-.hw-file .dot { width: 7px; height: 7px; border-radius: 50%; background: #8fd19b; box-shadow: 0 0 0 3px rgba(143, 209, 155, 0.15); }
 .hw-clock { margin-left: auto; font-variant-numeric: tabular-nums; color: #7d7166; }
 .hw-clock span { color: var(--gold-light); }
 .hw-skip { font-family: var(--font-body); font-size: 13px; color: #f6efe7; text-decoration: none; padding: 5px 10px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.14); transition: background 0.2s, border-color 0.2s; }
@@ -70,8 +68,8 @@ body { overflow-x: clip; }
    tops and baselines measured from the Blender HUD. */
 
 .hw-hud {
-  --serif: Didot, "Bodoni Moda", "Bodoni 72", "Libre Bodoni", Georgia, serif;
-  --sans: Arial, "Helvetica Neue", Helvetica, Arimo, "Liberation Sans", sans-serif;
+  --serif: var(--font-editorial);
+  --sans: var(--font-ui);
   position: absolute; z-index: 3; pointer-events: none;
   left: var(--fx, 0px); top: var(--fy, 0px); width: var(--fw, 100%); height: var(--fh, 100%);
   container-type: size;
@@ -244,7 +242,6 @@ html:not(.js) .hw-rail, html:not(.js) .hw-scrub, html:not(.js) .hw-status, html:
   .hw-track { height: 980svh; }
   .hw-stage { --stage-top: 72px; height: calc(100svh - 84px); width: calc(100% - 24px); min-height: 520px; border-width: 8px; border-radius: 22px; }
   .hw-bar { height: 40px; padding: 0 12px; gap: 10px; font-size: 11px; }
-  .hw-file { display: none; }
   .hw-clock { margin-left: 0; }
   .hw-skip { margin-left: auto; font-size: 12px; padding: 4px 8px; }
   .hw-view { inset: 40px 0 0 0; }

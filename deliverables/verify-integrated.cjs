@@ -36,6 +36,11 @@ function stripEdge(html){return html.replace(/\s*<canvas\b(?=[^>]*\bclass=["'][^
 // The owner requested a presentation-only rename. Normalize that explicit
 // exception on both sides while still comparing every other byte of content.
 const normalizeBrand=html=>html.replace(/\bPathos%20IoT\b/g,'PATHOS').replace(/\bPathos IoT\b/g,'PATHOS');
+function removeBaselineLabels(html){
+  return html.replace(/<p class="eyebrow">(?:The software|06 &middot; In the works)<\/p>/g,'')
+    .replace(/(<p class="eyebrow">)\d{2} &middot; /g,'$1')
+    .replace(/(<button\b[^>]*class="step-btn [^"]*"[^>]*>)<span>\d{2}<\/span>/g,'$1');
+}
 function normalizeMarkup(html,id){
   html=normalizeBrand(stripEdge(html));
   if(id==='hero')html=html.replace(/<span class="hero-research-status">[^]*?<\/span>/,'').replace('PATHOS explores skin conductance','PATHOS reads skin conductance');
@@ -62,9 +67,10 @@ for(const id of expectedIds){
     check(!/data-hw-compact/.test(after[id].inner)&&/role="tablist"/.test(after[id].inner),'Hardware: original scroll track and accessible mode controls are present');
     continue;
   }
-  const oldMarkup=normalizeMarkup(before[id].inner,id),newMarkup=normalizeMarkup(after[id].inner,id);
-  check(oldMarkup===newMarkup,`${id}: original DOM/content changed beyond the permitted hero, loading, form, or decorative-art edits`);
-  check(textContent(before[id].inner,id)===textContent(after[id].inner,id),`${id}: original text changed or was removed`);
+  const baseline=removeBaselineLabels(before[id].inner);
+  const oldMarkup=normalizeMarkup(baseline,id),newMarkup=normalizeMarkup(after[id].inner,id);
+  check(oldMarkup===newMarkup,`${id}: original DOM/content changed beyond the approved presentation and loading edits`);
+  check(textContent(baseline,id)===textContent(after[id].inner,id),`${id}: original text changed or was removed`);
   // Every original heading, control, label, screenshot and data attribute is
   // covered by markup equality above; count critical collections explicitly.
 }
@@ -85,6 +91,7 @@ check(count(after.faq.inner,/<details\b/g)===4,'All four original FAQ answers mu
 check(count(after['device-tour'].inner,/<img\b[^>]*\bclass=["'][^"']*\bscreen-shot\b/g)===4,'All four real software screenshots must remain');
 check(count(after.product.inner,/<li\b[^>]*\bclass=["'][^"']*\bfl-card\b/g)===6,'All six field photographs/cards must remain');
 check(count(after.prototype.inner,/<article\b[^>]*\bclass=["'][^"']*\bhw-chapter\b/g)===10,'All ten original hardware chapters must remain');
+check(!/class="(?:hw-file|planet-chapter-count|founder-scene-controls|founder-scene-scrub)"|04 &middot; Hardware in 3D/.test(current),'Decorative hardware and planet labels and the portrait slider must be absent');
 
 const groups=blocks(currentClean,'div').filter(block=>hasClass(block.open,'planet-story'));
 const groupSections=[['impact','problem','solution','philosophy','ai','sensors'],['pathos-iot','roadmap','workshops','how','team']];
@@ -109,7 +116,7 @@ check(JSON.stringify(moduleSources)===JSON.stringify(needed),'Original functiona
 check(!/(?:src|href)=["'](?:\.\/)?experience\.(?:js|css)["']/.test(current),'Replacement-page experience modules must not load');
 const css=read('integrated.css');
 check(!/fonts\.(?:googleapis|gstatic)\.com/.test(current+css),'Integrated page must serve fonts locally');
-for(const file of ['integration.css','brand.css','design-tokens.css','ui-system.css','hardware-experience.css','compact-layout.css','media-controls.css','founder-helmet.css'])check(css.includes(prepareStylesheet(read(file))),`The served bundle includes the current root-relative ${file}`);
+for(const file of ['integration.css','brand.css','fonts.css','design-tokens.css','ui-system.css','hardware-experience.css','compact-layout.css','media-controls.css','founder-helmet.css'])check(css.includes(prepareStylesheet(read(file))),`The served bundle includes the current root-relative ${file}`);
 check(!/(?:^|[;{])\s*font-size\s*:[^;}]*\dpx\b/m.test(css),'Compiled text sizes must respect root text settings');
 check(!/(?:^|[;{])\s*line-height\s*:[^;}]*\dpx\b/m.test(css),'Compiled text leading must grow with enlarged type');
 const changedScripts=['main.js','story.js','play.js','integration.js','orbit-motion.js','prototype-loader.js','planet.js','prototype.js','hardware-quality.js','hardware-adaptive.js','hardware-guided-film.js','hero.js','film.js','founder-helmet.js','founder-helmet-renderer.js','deliverables/build-integrated.cjs'];

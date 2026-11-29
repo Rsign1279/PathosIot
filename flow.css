@@ -2,8 +2,6 @@
    Editorial layer (from the Wispr Flow style reference, November 2026)
    Loaded last. Takes the reference's type and a few signature elements and
    lays them over the PATHOS palette, marble and layout:
-   - EB Garamond 400 for display headings and stat numbers (scale, not
-     weight, carries them; tight leading), Figtree for body and interface.
    - Lavender primary buttons with a 2px ink border and 12px radius.
    - The floating nav as a pill with a 2px ink border.
    - A hand-drawn lavender underline under one word of the hero heading.
@@ -13,23 +11,17 @@
 :root {
   --lavender: #f0d7ff;
   --vast-ink: #1a1a1a;
-  --font-serif: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
-  --font-display: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 body { font-family: var(--font-body); }
 
-/* Display headings in Garamond 400. !important because each section's own
-   heading rule (written for Geist 600) is more specific. */
-h1, h2:not(.sr-only):not(.title-4), .proof-n {
-  font-family: var(--font-serif) !important;
-  font-weight: 400 !important;
+/* Section headings and proof numbers share the display face. */
+h1, h2:where(:not(.sr-only, .title-4)), .proof-n {
+  font-family: var(--font-editorial);
+  font-weight: 600;
 }
 .hero-title { line-height: 0.95 !important; letter-spacing: -0.02em !important; }
-h2:not(.sr-only):not(.title-4) { letter-spacing: -0.02em !important; line-height: 1 !important; }
+h2:not(.sr-only):not(.title-4) { letter-spacing: -0.01em !important; line-height: 1 !important; }
 .proof-n { letter-spacing: -0.01em !important; }
-/* The mono accent keeps its own face inside the Garamond heading. */
-.hero-title .accent--mono { font-family: var(--font-mono) !important; font-weight: 400 !important; }
 
 /* Hand-drawn lavender underline under "humans". */
 .hero-title .accent:not(.accent--mono) {
@@ -67,7 +59,6 @@ h2:not(.sr-only):not(.title-4) { letter-spacing: -0.02em !important; line-height
   .film-stage { border-radius: 32px; }
 }
 
-/* Garamond's tighter leading needs a little more air under the hero heading. */
 .hero-sub { margin-top: var(--sp-300); }
 
 /* Hero: see editorial.css (the marble film). */
@@ -75,10 +66,9 @@ h2:not(.sr-only):not(.title-4) { letter-spacing: -0.02em !important; line-height
 /* ==========================================================================
    Condensed copy (see DESIGN.md, "Condensed copy")
    ========================================================================== */
-/* Taglines: one short deck line under each heading, in Garamond italic,
-   in place of the old intro paragraphs. Colour is left to each section. */
+/* Taglines use the same reading face as the body copy. */
 :is(.sec-head, .contact-info) p.body-3.sec-tag {
-  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-family: var(--font-reading); font-weight: 400;
   font-size: 24px; line-height: 30px; letter-spacing: -0.005em; text-wrap: balance;
 }
 @media (max-width: 720px) {

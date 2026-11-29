@@ -180,7 +180,6 @@
   font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text);
   transition: background-color var(--t-fade) var(--ease), color var(--t-fade) var(--ease), transform var(--t-move) var(--ease);
 }
-.step-btn span { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); }
 .step-btn:hover { background: var(--surface-2); color: var(--ink); }
 .step-btn:active { transform: scale(0.98); }
 .step-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -537,7 +536,6 @@
   border-bottom: 0; background: rgba(19, 18, 9, 0.92); font-size: 12px; line-height: 16px;
 }
 .prototype .hw-view { inset: 48px 0 0 0; }
-.prototype .hw-file { gap: var(--sp-75); }
 .prototype .hw-skip, .prototype .hw-360 {
   padding: var(--sp-50) var(--sp-75); border-radius: var(--r-md); font-size: 14px; line-height: 20px; font-weight: 500;
   transition: background-color var(--t-fade) var(--ease), border-color var(--t-fade) var(--ease), color var(--t-fade) var(--ease);
@@ -846,18 +844,11 @@
   .site-foot .foot-grid { gap: var(--sp-300); }
 }
 
-/* Software tour follow-up: step numbers are ordinals, so Geist (not mono);
-   screen bezel on the spacing scale (32px, 12px on phones) instead of 4%. */
-#device-tour .step-btn span { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 500; }
+/* Software tour screen bezel follows the spacing scale. */
 #device-tour .device-screen { padding: var(--sp-400); background: #131209; }
 @media (max-width: 720px) { #device-tour .device-screen { padding: var(--sp-100); } }
 
-/* ==========================================================================
-   Eyebrows in Geist (decided November 2026)
-   Section labels such as "01 · Why five signals" were set in Geist Mono.
-   They are labels with ordinal numbers, not data, so they use Geist like
-   the rest of the interface: 14/20, weight 500, muted, gold square marker.
-   ========================================================================== */
+/* Section labels use the body face and the gold square marker. */
 .eyebrow { gap: var(--sp-75); margin-bottom: var(--sp-100); font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 #contact .contact--sys .eyebrow { margin: 0; }
 
