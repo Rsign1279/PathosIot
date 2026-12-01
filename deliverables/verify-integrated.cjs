@@ -5,6 +5,7 @@ const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const {gzipSync} = require('node:zlib');
 const {prepareStylesheet}=require('./design-system.cjs');
+const {applyLinkFixes}=require('./link-fixes.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root,name),'utf8');
 const original = read('deliverables/original-page.html');
@@ -42,7 +43,8 @@ function removeBaselineLabels(html){
     .replace(/(<button\b[^>]*class="step-btn [^"]*"[^>]*>)<span>\d{2}<\/span>/g,'$1');
 }
 function normalizeMarkup(html,id){
-  html=normalizeBrand(stripEdge(html));
+  // B01: dead external links are replaced on purpose; compare everything else byte for byte.
+  html=applyLinkFixes(normalizeBrand(stripEdge(html)));
   if(id==='hero')html=html.replace(/<span class="hero-research-status">[^]*?<\/span>/,'').replace('PATHOS explores skin conductance','PATHOS reads skin conductance');
   // The owner requested one film timeline: native controls replace this empty bar.
   if(id==='film')html=html.replace(/\s*<div class="film-scrub"[^>]*><span id="filmScrub"><\/span><\/div>/,'');

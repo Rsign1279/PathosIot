@@ -288,6 +288,8 @@ const RECORDED = {
   'https://www.linkedin.com/in/rahulnviswanath/': { status: 301, location: 'https://www.linkedin.com/in/rahulnviswanath' },
   'https://www.linkedin.com/in/rahulnviswanath': { status: 999 },
   'https://github.com/Rsign1279/PathosIot.git': { status: 301, location: 'https://github.com/Rsign1279/PathosIot' },
+  'https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html': { status: 200 },
+  'https://www.aimnwa.org/': { status: 200 },
 };
 export async function replayFetch(url) {
   const rec = RECORDED[url] ?? { status: 200 };
@@ -334,6 +336,15 @@ test('the pre-fix tree FAILS on exactly the WESAD 404 and the off-site AIM redir
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('the current tree passes with the corrected WESAD and AIM links', async () => {
+  const rep = await run({ root: ROOT, allowlistPath: ALLOWLIST, options: { ...FAST, allowLoopback: false, fetch: replayFetch } });
+  assert.deepEqual(rep.failures.map((r) => r.url), []);
+  assert.equal(rep.ok, true);
+  assert.ok(rep.urls.includes('https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html'));
+  assert.ok(rep.urls.includes('https://www.aimnwa.org/'));
+  assert.ok(!rep.urls.some((u) => u.includes('ubicomp.eti.uni-siegen.de') || u.includes('autisminvolvesme.org')));
+});
+
 test('the verbatim pre-fix snippet (used on shallow CI clones) fails the same way', async () => {
   const { dir, source } = preFixTree({ forceSnippet: true });
   assert.equal(source, 'snippet');
@@ -365,6 +376,10 @@ test('every external host in the repo has an allow-list entry', () => {
 // ---------------------------------------------------------------- optional live checks
 
 const LIVE = process.env.LINK_CHECK_LIVE === '1';
+test('LIVE: current tree passes against the real web', { skip: !LIVE && 'set LINK_CHECK_LIVE=1' }, async () => {
+  const rep = await run({ root: ROOT, allowlistPath: ALLOWLIST, options: {} });
+  assert.deepEqual(rep.failures.map((r) => `${r.url} ${r.code}`), []);
+});
 test('LIVE: pre-fix tree fails against the real web', { skip: !LIVE && 'set LINK_CHECK_LIVE=1' }, async () => {
   const { dir } = preFixTree();
   try {

@@ -3,11 +3,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const cp = require('node:child_process');
 const {applyBrand}=require('./apply-brand.cjs');
+const {applyLinkFixes}=require('./link-fixes.cjs');
 const {prepareStylesheet}=require('./design-system.cjs');
 const root = path.resolve(__dirname, '..');
 const originalPath = path.join(__dirname, 'original-page.html');
 if (!fs.existsSync(originalPath)) fs.writeFileSync(originalPath, cp.execFileSync('git', ['show', '6cfb566:index.html'], { cwd: root }));
 let html = fs.readFileSync(originalPath, 'utf8');
+// Replace external links that no longer resolve (B01; see link-fixes.cjs).
+html = applyLinkFixes(html);
 
 // Remove decorative labels while preserving the section headings and screen controls.
 html = html.replace(/^[ \t]*<p class="eyebrow">(?:The software|04 &middot; Hardware in 3D|06 &middot; In the works)<\/p>\r?\n/gm, '');
