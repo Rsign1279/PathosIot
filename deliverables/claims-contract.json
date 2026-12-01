@@ -1,0 +1,141 @@
+{
+  "contract": "pathos-iot-public-claims",
+  "version": 1,
+  "backlog": "B03",
+  "groundTruth": {
+    "note": "What the shipped V1 code actually does. Sources are in the PATHOS-Stress-Lysis repo at ac5af83 unless noted.",
+    "facts": [
+      {"id": "model", "fact": "The model is a small PyTorch regression network, 3 -> 64 -> 64 -> 1 (Linear/ReLU), whose output is mapped to a stress level.", "source": "scripts/model.py lines 7-21; models/stress_lysis_model.pt"},
+      {"id": "inputs", "fact": "Its three inputs are the Stress-Lysis columns Humidity, Temperature and Step_count; the step count is a legacy proxy because the BME280 cannot measure steps.", "source": "app/FINALAPP.py lines 32, 422-433"},
+      {"id": "scaler", "fact": "scikit-learn is used only for the fitted input scaler (joblib), not as the model.", "source": "models/stress_lysis_scaler.joblib; requirements.txt"},
+      {"id": "data", "fact": "Stress-Lysis is a synthetic dataset; the displayed label is a synthetic-model demonstration, not a reading of a person.", "source": "README.md 'Research/demo only' note; app/FINALAPP.py line 479"},
+      {"id": "runtime", "fact": "The app is Streamlit on a laptop; the ESP32 sends CSV readings over USB serial at 115200 baud.", "source": "README.md Components/Hardware/Run; app/FINALAPP.py lines 14-15, 375, 541"},
+      {"id": "narrator", "fact": "An optional Groq narrator (openai/gpt-oss-20b) sends the latest readings and label to Groq's cloud API when GROQ_API_KEY is set, so that path needs the internet.", "source": "README.md 'Groq narrator'; app/FINALAPP.py lines 18, 31, 437-495, 641"},
+      {"id": "mvp1-sensors", "fact": "Working MVP 1 hardware is a XIAO ESP32-C3 with a BME280 (temperature, humidity, pressure; SDA GPIO 9, SCL GPIO 8).", "source": "README.md Hardware; PathosIot README 'Research status'"},
+      {"id": "mvp2-sensors", "fact": "Skin conductance (GSR/EDA via ADS1115), heart rate/HRV (MAX30102), skin temperature (TMP117) and motion (MPU6050) are MVP 2 work; the site's own parts table marks every one MVP 2.", "source": "PathosIot index.html sensors section (lines 329-332); PathosIot README 'Research status'"},
+      {"id": "metrics", "fact": "No metrics file in any Pathos repo backs a WESAD accuracy figure; WESAD results are not validated on Pathos hardware.", "source": "git ls-files of PATHOS-Stress-Lysis, PathosIot, Pathos-AI; PathosIot README 'Research status'"},
+      {"id": "medical", "fact": "Pathos IoT is a research/wellness prototype and not a medical device.", "source": "PathosIot README 'Research status'; index.html meta description"}
+    ]
+  },
+  "allowedStatements": [
+    "Pathos IoT is a stress-awareness research prototype.",
+    "Version one streams ESP32 and BME280 room readings (temperature, humidity and pressure) to a laptop app over USB.",
+    "The model is a small PyTorch neural network (3 → 64 → 64 → 1) that runs in the local app on the laptop.",
+    "Inputs are scaled with a scikit-learn scaler before the PyTorch model scores them.",
+    "The demo model is trained on Stress-Lysis, a synthetic dataset, so its labels are a demonstration, not a reading of a person.",
+    "An optional Groq narrator sends the latest readings to Groq's cloud API, so that feature needs the internet.",
+    "Body sensors such as skin conductance, heart rate, skin temperature and motion are planned for MVP 2.",
+    "In MVP 2, Pathos IoT will read skin conductance, pulse and skin temperature on one custom board.",
+    "WESAD is a public lab stress dataset; no accuracy figure has been measured on Pathos IoT hardware.",
+    "Pathos IoT is not a medical device.",
+    "Stress builds in the body before people can say it.",
+    "Heart rate goes up."
+  ],
+  "scan": {
+    "htmlFiles": ["index.html", "deliverables/original-page.html", "hardware.html", "404.html", "privacy.html"],
+    "svgFiles": [
+      "assets/brand/pathos-iot-engraving.svg",
+      "assets/brand/pathos-iot-icon.svg",
+      "assets/brand/pathos-iot-logo-stacked.svg",
+      "assets/brand/pathos-iot-logo.svg",
+      "assets/brand/pathos-iot-mark.svg",
+      "assets/brand/pathos-iot-social.svg"
+    ],
+    "note": "deliverables/original-page.html is the build baseline for index.html and is also served publicly (HTTP 200 at /deliverables/original-page.html on Dec 1, 2026), so it is scanned. Burned-in film frames (assets/film/film-1080.mp4) cannot be scanned as text; see REWRITE.md."
+  },
+  "futureScopedSections": ["pathos-iot", "roadmap"],
+  "futureQualifiers": "\\bmvp\\s*2\\b|\\bmvp2\\b|\\bplanned\\b|\\bin\\s*development\\b|\\bunder\\s*development\\b|\\bwill\\b|\\bfuture\\b|\\bcoming\\b|\\broadmap\\b|\\bin\\s*the\\s*works\\b|\\bnext\\s*version\\b",
+  "mvp2Sensors": "skin[\\s-]*conductance|electro[\\s-]*dermal|\\beda\\b|\\bgsr\\b|galvanic|\\bpulse\\b|heart[\\s-]*(?:rate|rhythm|beat)s?|\\bhrv\\b|\\bppg\\b|skin[\\s-]*temp(?:erature)?s?|\\bmax[\\s-]*30102\\b|\\btmp[\\s-]*117\\b|\\bmotion\\b|\\bmpu[\\s-]*6050\\b|accelerometer",
+  "sensingVerbs": "\\b(?:reads?|reading|senses?|sensing|measures?|measuring|tracks?|tracking|monitors?|monitoring|detects?|detecting|records?|recording|captures?|capturing|logs?|logging|streams?|streaming|uses|explores?|picks?\\s*up|combines?)\\b",
+  "metrics": {
+    "files": [],
+    "note": "List metrics files (repo-relative) here. An accuracy figure in public copy passes only if its number appears verbatim in one of these files. A listed file that is missing is a hard error."
+  },
+  "requiredPhrases": [
+    {"file": "index.html", "pattern": "not\\s*a\\s*medical\\s*device", "why": "Disclaimer must stay visible (B30)."}
+  ],
+  "rules": [
+    {
+      "id": "MODEL-ENSEMBLE",
+      "severity": "fail",
+      "scope": "all",
+      "description": "Model-type claim not in the code: the model is a PyTorch 3->64->64->1 regressor, not a voting ensemble or other classical classifier.",
+      "patterns": ["voting\\s*ensemble", "ensemble\\s*(?:model|classifier|of\\s*(?:models|classifiers))", "random\\s*forest", "gradient[\\s-]*boost", "support\\s*vector", "\\bsvm\\b", "\\bxgboost\\b"]
+    },
+    {
+      "id": "MODEL-SKLEARN",
+      "severity": "fail",
+      "scope": "all",
+      "description": "scikit-learn named as the model: in the code it only fits the input scaler. Allowed only as 'scikit-learn scaler' / 'scikit-learn feature scaling' / 'scikit-learn preprocessing'.",
+      "patterns": ["(?:scikit[\\s-]*learn|sklearn)(?![\\s-]*(?:standard[\\s-]*)?(?:scaler|scaling|feature[\\s-]*scaling|preprocessing))"]
+    },
+    {
+      "id": "LOCALITY-OFFLINE",
+      "severity": "fail",
+      "scope": "current",
+      "description": "On-device / offline claim: V1 is Streamlit on a laptop over USB serial, and the optional Groq narrator needs the internet.",
+      "patterns": [
+        "\\bruns?\\s*(?:entirely\\s*|fully\\s*|only\\s*)?on\\s*(?:the\\s*)?(?:device|wearable|board|esp32[\\w-]*|chip|microcontroller|sensor)\\b",
+        "\\bon[\\s-]*device\\s*(?:model|inference|ai|ml|processing|classification)",
+        "\\b(?:model|inference|ai|classifier|processing)\\s*(?:runs|stays|lives|happens)\\s*(?:entirely\\s*|fully\\s*)?on\\s*(?:the\\s*)?(?:device|wearable|board|esp32[\\w-]*|chip)\\b",
+        "\\bneeds?\\s*no\\s*(?:internet|network|wi[\\s-]*fi|connection|connectivity|cloud)",
+        "\\bno\\s*(?:internet|network|cloud|wi[\\s-]*fi)\\s*(?:needed|required|connection|necessary)",
+        "\\b(?:works|runs|operates)\\s*without\\s*(?:an?\\s*|the\\s*)?(?:internet|network|cloud|wi[\\s-]*fi|connection)",
+        "\\b(?:works|runs|fully|completely|entirely|100\\s*%)\\s*offline\\b",
+        "\\boffline[\\s-]*(?:first|only)\\b",
+        "\\bstays?\\s*(?:entirely\\s*|fully\\s*)?local\\b",
+        "\\b(?:data|readings|signals)\\s*never\\s*leaves?\\b",
+        "\\bnothing\\s*(?:ever\\s*)?leaves\\b"
+      ]
+    },
+    {
+      "id": "MVP2-SENSORS-AS-CURRENT",
+      "severity": "fail",
+      "scope": "current",
+      "description": "MVP 2 body sensors (skin conductance/EDA/GSR, pulse/heart rate/HRV, skin temperature, motion) described as current. Working MVP 1 is ESP32 + BME280. In summary text (meta/og/twitter descriptions, JSON-LD, <title>) any mention needs an MVP 2/planned qualifier in the same text; elsewhere a sensing verb followed by a sensor term needs one.",
+      "builtin": "mvp2"
+    },
+    {
+      "id": "ACCURACY-UNBACKED",
+      "severity": "fail",
+      "scope": "all",
+      "description": "Accuracy figure with no metrics file backing it (contract.metrics.files). Includes the WESAD figure in any spelling (93.7%, 93.72 %, 0.937, 0.9372).",
+      "builtin": "accuracy",
+      "patterns": [
+        "(?<![\\d.,])93\\s*[.,]\\s*7\\d*\\s*(?:%|percent|per\\s*cent)",
+        "(?<![\\d.,])0?\\s*[.,]\\s*937\\d*(?![\\d])",
+        "(?<![\\d.,])\\d{1,3}(?:\\s*[.,]\\s*\\d+)?\\s*(?:%|percent|per\\s*cent)\\s*(?:[a-z()-]+\\s*){0,3}?accura",
+        "accura(?:cy|te)\\s*(?:of|at|is|was|:|=|reaches|reached|hits|near|around|above|over)?\\s*(?:about\\s*|roughly\\s*|~\\s*)?\\d",
+        "\\b(?:f1|auc|roc[\\s-]*auc|precision|recall)\\s*(?:score\\s*)?(?:of|is|was|:|=)?\\s*0?\\s*[.,]\\s*\\d"
+      ]
+    },
+    {
+      "id": "MEDICAL-CLAIM",
+      "severity": "fail",
+      "scope": "all",
+      "description": "Medical/clinical claim for a research prototype that is not a medical device.",
+      "patterns": ["medical[\\s-]*grade", "clinically\\s*(?:validated|proven|tested)", "\\bfda[\\s-]*(?:approved|cleared|registered)", "\\bdiagnoses\\s*(?:stress|anxiety|autism|meltdowns?|panic)", "\\bdetects\\s*(?:meltdowns?|panic\\s*attacks?)\\b", "\\bclinical[\\s-]*grade"]
+    },
+    {
+      "id": "MODEL-TRAINED-ON-WESAD",
+      "severity": "fail",
+      "scope": "all",
+      "description": "The shipped model is trained on synthetic Stress-Lysis, not WESAD.",
+      "patterns": ["\\b(?:trained|validated|tested)\\s*(?:on|with|against)\\s*(?:the\\s*)?wesad"]
+    },
+    {
+      "id": "WARN-WESAD-ALIGNMENT",
+      "severity": "warn",
+      "scope": "current",
+      "description": "Advisory: copy implies the V1 model uses WESAD; the code trains on synthetic Stress-Lysis. Review wording; does not fail the gate.",
+      "patterns": ["aligned\\s*to\\s*(?:the\\s*)?wesad", "moved\\s*to\\s*(?:the\\s*)?wesad"]
+    },
+    {
+      "id": "WARN-WINDOWED-FEATURES",
+      "severity": "warn",
+      "scope": "current",
+      "description": "Advisory: V1 feeds three per-sample inputs (humidity, temperature, step proxy); no windowed level/slope/variability features exist in the code. Does not fail the gate.",
+      "patterns": ["windowed\\s*features", "levels,?\\s*slopes\\s*and\\s*variability"]
+    }
+  ]
+}
