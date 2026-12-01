@@ -187,6 +187,25 @@ real-device measurement.
 `deliverables/verify-experience.cjs` belongs to the preserved standalone
 edition; use the integrated audit on this branch.
 
+## Hardware contract (B02)
+
+`deliverables/hardware_contract.py` (Python standard library only) treats the
+PATHOS-Stress-Lysis firmware sketch as the source of truth for the board name
+and the I2C SDA/SCL pins, and fails when the generated `index.html`, the
+`hardware.html` HUD captions, the baseline plus
+`deliverables/hardware-copy-fixes.json`, `prototype.js` labels or the Markdown
+docs disagree. The pins are firmware-derived, not confirmed against the
+physical wiring.
+
+```sh
+python3 deliverables/test_hardware_contract.py -v
+PATHOS_FIRMWARE_REPO=../PATHOS-Stress-Lysis python3 deliverables/hardware_contract.py
+```
+
+Without a firmware checkout every check is skipped with a notice; CI
+(`.github/workflows/hardware-contract.yml`) checks out the firmware repo and
+sets `PATHOS_CONTRACT_REQUIRE_ALL=1`, so a skip there is a failure.
+
 ## Research status
 
 The working MVP 1 uses the ESP32 and BME280 environmental pipeline. Body

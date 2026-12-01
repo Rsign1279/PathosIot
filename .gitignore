@@ -16,3 +16,5 @@ node_modules/
 !assets/hero/hero.mp4
 !assets/hero/hero-portrait.mp4
 !assets/hardware/rig-1080p60.mp4
+__pycache__/
+*.pyc

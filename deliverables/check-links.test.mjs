@@ -96,9 +96,11 @@ describe('gatherLinks', () => {
     mkdirSync(join(dir, 'sub'));
     writeFileSync(join(dir, 'sub', 'README.md'), '[x](https://dup.example/x) http://localhost:1/');
     writeFileSync(join(dir, 'other.html'), '<a href="https://not-scanned.example/">');
+    mkdirSync(join(dir, 'deliverables', 'fixtures', 'snap'), { recursive: true });
+    writeFileSync(join(dir, 'deliverables', 'fixtures', 'snap', 'README.md'), '[fixture](https://fixture-not-scanned.example/)');
   });
   after(() => rmSync(dir, { recursive: true, force: true }));
-  test('dedupes by normalized URL, keeps every occurrence, scans only the declared files', () => {
+  test('dedupes by normalized URL, keeps every occurrence, scans only the declared files (never fixtures/)', () => {
     const g = gatherLinks(dir);
     assert.deepEqual([...g.external.keys()], ['https://dup.example/x']);
     assert.deepEqual(g.external.get('https://dup.example/x').map((o) => o.where), ['index.html:1', 'index.html:2', 'privacy.html:1', 'sub/README.md:1']);

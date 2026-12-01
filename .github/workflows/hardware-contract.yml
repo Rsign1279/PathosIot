@@ -1,0 +1,43 @@
+name: Hardware contract
+
+# Backlog B02: the PATHOS-Stress-Lysis firmware sketch is the source of truth for
+# the board name and the I2C SDA/SCL pins. Fail when the site copy (generated
+# index.html, hardware.html HUD captions, the baseline plus
+# deliverables/hardware-copy-fixes.json, prototype.js labels, Markdown docs)
+# disagrees. Python standard library only; no secrets needed (both repos are
+# public). Pins are firmware-derived, not confirmed against hardware.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 14 * * 1' # Mondays 14:23 UTC (08:23 CST): catches drift on the firmware side
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Policy: in CI a missing other repo is a failure, never a silent skip.
+      PATHOS_CONTRACT_REQUIRE_ALL: '1'
+      PATHOS_FIRMWARE_REPO: ${{ github.workspace }}/_stress_lysis
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the PATHOS-Stress-Lysis firmware (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: Rsign1279/PATHOS-Stress-Lysis
+          ref: main
+          path: _stress_lysis
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Contract unit tests (fixtures, offline)
+        run: python deliverables/test_hardware_contract.py -v
+      - name: Contract across both repos
+        run: python deliverables/hardware_contract.py --site . --firmware _stress_lysis

@@ -1,0 +1,126 @@
+                <p class="eyebrow">The model</p>
+                <h2 class="heading-2">How Pathos IoT makes a&nbsp;call</h2>
+                <p class="body-3 sec-tag">From raw signal to one clear call.</p>
+            </header>
+            <ol class="grid grid--4 steps pipeline sys-grid" data-reveal-group>
+                <li class="sys-panel"><span class="sys-n caption-4">01</span><h3 class="title-2">Sample</h3><p class="body-6">Every sensor, read and timestamped.</p><span class="spec-tag">ESP32-S3</span></li>
+                <li class="sys-panel"><span class="sys-n caption-4">02</span><h3 class="title-2">Summarise</h3><p class="body-6">Short windows become levels, slopes and variability.</p><span class="spec-tag">Windowed features</span></li>
+                <li class="sys-panel"><span class="sys-n caption-4">03</span><h3 class="title-2">Classify</h3><p class="body-6">A voting ensemble, run locally.</p><span class="spec-tag">scikit-learn</span></li>
+                <li class="sys-panel"><span class="sys-n caption-4">04</span><h3 class="title-2">Report</h3><p class="body-6">Baseline, elevated or high, with confidence.</p><span class="spec-tag">Streamlit dashboard</span></li>
+            </ol>
+            <aside class="sys-note" data-reveal>
+                <p class="sys-note-label caption-4">Where it stands</p>
+                <p class="body-6">Aligned to <a href="https://ubicomp.eti.uni-siegen.de/home/datasets/icmi18/" target="_blank" rel="noopener noreferrer">WESAD</a>, a public lab stress dataset. Not yet validated on Pathos IoT hardware.</p>
+            </aside>
+        </div>
+    </section>
+
+
+    <!-- 4. Feature: 03 The parts: every part, its job and whether it works today -->
+    <section id="sensors" class="section cv parts" data-planet-chapter="5" data-planet-title="Small parts. Shared purpose." data-planet-note="Every component has a reason to be here.">
+        <div class="wrap">
+            <header class="sec-head sys-head" data-reveal>
+                <p class="eyebrow">The parts</p>
+                <h2 class="heading-2">Five sensors, one&nbsp;bus</h2>
+                <p class="body-3 sec-tag">Off the shelf, under $25.</p>
+            </header>
+            <div class="sensor-table" data-reveal data-reveal-group>
+                <div class="sensor-row sensor-row--head caption-4" aria-hidden="true"><span>What</span><span>Part</span><span>Job</span><span>Status</span></div>
+                <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">The brain</h3></div><code class="caption-2">XIAO ESP32-S3</code><p class="body-6">Reads every sensor.</p><span class="pill pill--live caption-4">Working</span></div>
+                <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Skin conductance (EDA)</h3><canvas class="sig-trace sig-trace--row" data-signal="eda" aria-hidden="true"></canvas></div><code class="caption-2">GSR &rarr; ADS1115</code><p class="body-6">Sweat rises under stress, often&nbsp;first.</p><span class="pill caption-4">MVP&nbsp;2</span></div>
+                <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Heart rate &amp; HRV</h3><canvas class="sig-trace sig-trace--row" data-signal="hr" aria-hidden="true"></canvas></div><code class="caption-2">MAX30102</code><p class="body-6">Pulse, and how much beat gaps&nbsp;vary.</p><span class="pill caption-4">MVP&nbsp;2</span></div>
+                <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Skin temperature</h3><canvas class="sig-trace sig-trace--row" data-signal="temp" aria-hidden="true"></canvas></div><code class="caption-2">TMP117</code><p class="body-6">Hands cool slightly under&nbsp;stress.</p><span class="pill caption-4">MVP&nbsp;2</span></div>
+                <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Motion</h3><canvas class="sig-trace sig-trace--row" data-signal="motion" aria-hidden="true"></canvas></div><code class="caption-2">MPU6050</code><p class="body-6">Tells walking from sitting&nbsp;still.</p><span class="pill caption-4">MVP&nbsp;2</span></div>
+                <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Room</h3><canvas class="sig-trace sig-trace--row" data-signal="env" aria-hidden="true"></canvas></div><code class="caption-2">BME280</code><p class="body-6">So a warm room isn&rsquo;t read as&nbsp;stress.</p><span class="pill pill--live caption-4">Working</span></div>
+                <dl class="parts-foot">
+                    <div><dt>Bus</dt><dd>I&sup2;C &middot; SDA GPIO&nbsp;8 &middot; SCL GPIO&nbsp;9 &middot; 3.3&nbsp;V</dd></div>
+                    <div><dt>Also on the rig</dt><dd>Finger electrodes &middot; microSD (SPI) &middot; breadboard &middot; power&nbsp;bank</dd></div>
+                </dl>
+            </div>
+        </div>
+    </section>
+</div>
+</div>
+
+    <section id="prototype" class="prototype hw-experience" data-hw-renderer="guided" aria-label="Pathos IoT hardware, in 3D">
+        <div class="wrap">
+            <header class="sec-head sys-head prototype-head" data-reveal>
+                <h2 class="heading-2">Follow one signal through the&nbsp;rig</h2>
+                <p class="body-3 sec-tag">Scroll to take it apart.</p>
+            </header>
+        </div>
+        <div class="wrap hw-mode-heading">
+  <div class="hw-mode-tabs" role="tablist" aria-label="Hardware viewing mode">
+    <button type="button" role="tab" id="hwGuidedTab" aria-selected="true" aria-controls="hwExperiencePanel" tabindex="0" data-hw-mode="guided">Guided Visual</button>
+    <button type="button" role="tab" id="hw3DTab" aria-selected="false" aria-controls="hwExperiencePanel" tabindex="-1" data-hw-mode="3d">3D Walkthrough</button>
+  </div>
+  <p class="hw-mode-note" id="hwModeNote" role="status" aria-live="polite">Scroll to explore the guided visual, or choose the live 3D view.</p>
+</div>
+<div id="hwExperiencePanel" role="tabpanel" aria-labelledby="hwGuidedTab">
+<div class="hw-track" id="hwTrack">
+            <div class="hw-stage" id="hwStage">
+                <div class="hw-bar">
+                    <button type="button" class="hw-play" id="hwPlay" aria-label="Play walkthrough"><span id="hwPlayIcon" aria-hidden="true"></span><span id="hwPlayText">Play</span></button>
+<button type="button" class="hw-scroll" id="hwScroll" aria-pressed="true">Scroll</button>
+<span class="hw-clock" aria-hidden="true"><span id="hwFrame">0001</span> / 2880</span>
+                    <button type="button" class="hw-360" id="hw360" aria-pressed="false" hidden><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><ellipse cx="10" cy="10" rx="8" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14.6 5.6l2.2.9-.9 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>360&deg; view</span></button>
+                    <a class="hw-skip" href="#product" aria-label="Skip to the build"><span class="hw-skip-label">Skip to the build &darr;</span><span class="hw-skip-short" aria-hidden="true">Skip</span></a>
+                </div>
+                <div class="hw-view" id="hwView">
+                    <img class="hw-poster" id="hwPoster" src="assets/pathos-hardware-poster.webp" alt="The Pathos IoT prototype on a matte black table: the breadboard rig with its power bank and finger electrodes beside a midnight MacBook showing the Pathos IoT Stress-Lysis Monitor." width="1600" height="900" decoding="async">
+                    <p class="hw-status" id="hwStatus" role="status">Preparing the guided visual…</p>
+                    <span class="hw-tip" id="hwTip" hidden></span>
+                    <div class="hw-label" id="hwLabel" role="status" hidden>
+                        <i class="hw-label-dot" aria-hidden="true"></i>
+                        <div class="hw-label-card"><strong></strong><span class="hw-label-d"></span><button type="button" class="hw-label-x" aria-label="Close label">&times;</button></div>
+                    </div>
+                    <div class="hw-orbit-ui" id="hwOrbitUi" hidden>
+                        <span class="hw-orbit-hint">Drag to look around &middot; tap a part to label it</span>
+                        <button type="button" class="hw-orbit-btn" id="hwZoomIn" aria-label="Zoom in">+</button>
+                        <button type="button" class="hw-orbit-btn" id="hwZoomOut" aria-label="Zoom out">&minus;</button>
+                        <button type="button" class="hw-orbit-exit" id="hwExit360">Back to walkthrough</button>
+                    </div>
+                    <div class="hw-hud" id="hwHud" aria-live="off">
+                        <article class="hw-chapter" data-hw-current="true" data-shot-start="1" data-shot-end="298" data-start="1" data-end="286" data-rail="Overview">
+                            <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;01</p>
+                            <h3 class="hw-title hw-title--intro">Pathos IoT</h3>
+                            <div class="hw-plate hw-plate--short"><p class="hw-caption">PHYSIOLOGICAL AWARENESS, ENGINEERED.</p></div>
+                        </article>
+                        <article class="hw-chapter" data-hw-current="false" data-shot-start="298" data-shot-end="688" data-start="298" data-end="676" data-rail="Exploded view">
+                            <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;02</p>
+                            <div class="hw-plate"><p class="hw-caption">ONE BREADBOARD. EIGHT CONNECTED MODULES.</p></div>
+                        </article>
+                        <article class="hw-chapter" data-hw-current="false" data-shot-start="688" data-shot-end="898" data-start="688" data-end="886" data-rail="The brain">
+                            <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;03</p>
+                            <h3 class="hw-title">The brain</h3>
+                            <div class="hw-plate"><p class="hw-caption">ESP32-S3 / ACQUISITION, CONTROL AND WI-FI</p></div>
+                        </article>
+                        <article class="hw-chapter" data-hw-current="false" data-shot-start="898" data-shot-end="1198" data-start="898" data-end="1194" data-rail="Sensor highway">
+                            <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;04</p>
+                            <div class="hw-plate"><p class="hw-caption">TMP117 / ADS1115 / MPU6050 / MAX30102 / BME280</p></div>
+                        </article>
+                        <article class="hw-chapter" data-hw-current="false" data-shot-start="1198" data-shot-end="1498" data-start="1198" data-end="1486" data-rail="GSR data path">
+                            <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;05</p>
+                            <div class="hw-plate"><p class="hw-caption">ELECTRODES&nbsp;&nbsp;&gt;&nbsp;&nbsp;GSR&nbsp;&nbsp;&gt;&nbsp;&nbsp;ADS1115 A0&nbsp;&nbsp;&gt;&nbsp;&nbsp;I2C&nbsp;&nbsp;&gt;&nbsp;&nbsp;ESP32-S3</p></div>
+                        </article>
+                        <article class="hw-chapter" data-hw-current="false" data-shot-start="1498" data-shot-end="1678" data-start="1498" data-end="1666" data-rail="Storage">
+                            <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;06</p>
+                            <div class="hw-plate"><p class="hw-caption">ESP32-S3&nbsp;&nbsp;&gt;&nbsp;&nbsp;DEDICATED SPI&nbsp;&nbsp;&gt;&nbsp;&nbsp;microSD</p></div>
+                        </article>
+                        <article class="hw-chapter" data-hw-current="false" data-shot-start="1678" data-shot-end="1948" data-start="1678" data-end="1936" data-rail="Wi-Fi">
+                            <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;07</p>
+                            <h3 class="hw-title">Connected, wirelessly</h3>
+                            <div class="hw-plate"><p class="hw-caption">ESP32-S3&nbsp;&nbsp;&gt;&nbsp;&nbsp;WI-FI&nbsp;&nbsp;&gt;&nbsp;&nbsp;LAPTOP</p></div>
+                        </article>
+                        <article class="hw-chapter" data-hw-current="false" data-shot-start="1948" data-shot-end="2248" data-start="0" data-end="0" data-rail="Laptop">
+                            <p class="hw-sr">The laptop shows the Pathos IoT v1 software: Live Instrument, Model Study, Source Data and Diagnostics.</p>
+                        </article>
+                        <article class="hw-chapter" data-hw-current="false" data-shot-start="2248" data-shot-end="2518" data-start="2248" data-end="2506" data-rail="Full pipeline">
+                            <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;09</p>
+                            <h3 class="hw-title">The complete pipeline</h3>
+                            <div class="hw-plate"><p class="hw-caption">SENSORS &gt; ESP32-S3 &gt; WI-FI &gt; PROCESSING &gt; V4 &gt; DASHBOARD</p></div>
+                        </article>
+                        <article class="hw-chapter hw-chapter--final" data-hw-current="false" data-shot-start="2518" data-shot-end="2881" data-start="2598" data-end="2881" data-rail="Reassembly">
+                            <h3 class="hw-title hw-title--final">Pathos IoT</h3>
+                            <div class="hw-plate hw-plate--final"><p class="hw-line hw-line--ink">Stress You Can&rsquo;t See,</p><p class="hw-line hw-line--gold">Awareness You Can.</p></div>
+                            <a class="hw-cta" href="#product">See the real build &darr;</a>

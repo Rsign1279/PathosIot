@@ -158,7 +158,8 @@ export function listSourceFiles(root) {
   const files = HTML_FILES.filter((f) => existsSync(join(root, f))).map((f) => join(root, f));
   const walk = (dir) => {
     for (const name of readdirSync(dir)) {
-      if (name === '.git' || name === 'node_modules' || name === '.vercel') continue;
+      // 'fixtures' holds test snapshots (e.g. B02's copy of the Stress-Lysis README), not site content.
+      if (name === '.git' || name === 'node_modules' || name === '.vercel' || name === 'fixtures') continue;
       const p = join(dir, name);
       const st = statSync(p);
       if (st.isDirectory()) walk(p);
