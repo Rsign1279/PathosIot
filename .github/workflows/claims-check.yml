@@ -1,0 +1,31 @@
+name: Claims check
+
+# Backlog B03: the public copy (index.html, the publicly served build baseline
+# deliverables/original-page.html, hardware.html, 404.html, privacy.html and the
+# brand SVGs) must obey deliverables/claims-contract.json: no voting-ensemble or
+# scikit-learn model claims, no on-device/offline claims, no MVP 2 body sensors
+# stated as current, no accuracy figure without a metrics file. Node built-ins
+# only; no secrets, no network.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Claims contract (public copy)
+        run: node deliverables/check-claims.mjs
+      - name: Claims checker tests
+        run: node --test deliverables/check-claims.test.mjs
