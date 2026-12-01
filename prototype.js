@@ -351,7 +351,7 @@ async function benchmark3D(){
 
 // Parts you can click: [name, what it does]. Keys are node names in the GLB.
 const LABELS = {
-  ESP32_S3: ['ESP32-S3', 'The controller. Reads every sensor and streams the data over Wi-Fi.'],
+  ESP32_S3: ['XIAO ESP32-C3', 'The controller. Reads every sensor and streams the data over Wi-Fi.'],
   TMP117: ['TMP117 · skin temperature', 'Blood vessels in the hands tighten under stress, so the skin cools slightly.'],
   ADS1115: ['ADS1115 · 16-bit ADC', 'Turns the GSR module\u2019s analog signal into precise numbers for the ESP32.'],
   MPU6050: ['MPU6050 · motion', 'Tells walking from sitting, so movement isn\u2019t mistaken for stress.'],

@@ -6,9 +6,11 @@ const {spawnSync} = require('node:child_process');
 const {gzipSync} = require('node:zlib');
 const {prepareStylesheet}=require('./design-system.cjs');
 const {applyLinkFixes}=require('./link-fixes.cjs');
+const {applyHardwareCopyFixes}=require('./hardware-copy-fixes.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root,name),'utf8');
-const original = read('deliverables/original-page.html');
+// B02: the baseline's board/pin copy is corrected on the baseline side only, so index.html must carry the fix.
+const original = applyHardwareCopyFixes(read('deliverables/original-page.html'));
 const current = read('index.html');
 let checks=0;
 const failures=[];

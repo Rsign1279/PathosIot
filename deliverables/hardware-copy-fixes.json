@@ -1,0 +1,13 @@
+{
+  "_comment": "Backlog B02: board/pin copy in the 6cfb566 baseline (deliverables/original-page.html) that disagrees with the firmware (PATHOS-Stress-Lysis firmware/pathos_bme280_esp32s3/pathos_bme280_esp32s3.ino: banner XIAO_ESP32-C3 line 34, Wire.begin(SDA_PIN=9, SCL_PIN=8) lines 11-12, 35). build-integrated.cjs applies these when regenerating index.html (and so hardware.html); verify-integrated.cjs applies them to the baseline side before comparing; deliverables/hardware_contract.py checks the result. Each 'from' must match the baseline exactly once.",
+  "fixes": [
+    {"from": "<span class=\"spec-tag\">ESP32-S3</span>", "to": "<span class=\"spec-tag\">ESP32-C3</span>", "why": "model step 01 (Sample)"},
+    {"from": "<code class=\"caption-2\">XIAO ESP32-S3</code>", "to": "<code class=\"caption-2\">XIAO ESP32-C3</code>", "why": "parts table: The brain"},
+    {"from": "SDA GPIO&nbsp;8 &middot; SCL GPIO&nbsp;9", "to": "SDA GPIO&nbsp;9 &middot; SCL GPIO&nbsp;8", "why": "parts table: Bus (pair was swapped vs firmware)"},
+    {"from": "<p class=\"hw-caption\">ESP32-S3 / ACQUISITION, CONTROL AND WI-FI</p>", "to": "<p class=\"hw-caption\">ESP32-C3 / ACQUISITION, CONTROL AND WI-FI</p>", "why": "HUD 03 The brain"},
+    {"from": "ADS1115 A0&nbsp;&nbsp;&gt;&nbsp;&nbsp;I2C&nbsp;&nbsp;&gt;&nbsp;&nbsp;ESP32-S3</p>", "to": "ADS1115 A0&nbsp;&nbsp;&gt;&nbsp;&nbsp;I2C&nbsp;&nbsp;&gt;&nbsp;&nbsp;ESP32-C3</p>", "why": "HUD 05 GSR data path"},
+    {"from": "<p class=\"hw-caption\">ESP32-S3&nbsp;&nbsp;&gt;&nbsp;&nbsp;DEDICATED SPI", "to": "<p class=\"hw-caption\">ESP32-C3&nbsp;&nbsp;&gt;&nbsp;&nbsp;DEDICATED SPI", "why": "HUD 06 Storage"},
+    {"from": "<p class=\"hw-caption\">ESP32-S3&nbsp;&nbsp;&gt;&nbsp;&nbsp;WI-FI&nbsp;&nbsp;&gt;&nbsp;&nbsp;LAPTOP</p>", "to": "<p class=\"hw-caption\">ESP32-C3&nbsp;&nbsp;&gt;&nbsp;&nbsp;WI-FI&nbsp;&nbsp;&gt;&nbsp;&nbsp;LAPTOP</p>", "why": "HUD 07 Wi-Fi"},
+    {"from": "SENSORS &gt; ESP32-S3 &gt; WI-FI &gt; PROCESSING", "to": "SENSORS &gt; ESP32-C3 &gt; WI-FI &gt; PROCESSING", "why": "HUD 09 Full pipeline"}
+  ]
+}

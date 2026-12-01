@@ -302,7 +302,7 @@
                 <p class="body-3 sec-tag">From raw signal to one clear call.</p>
             </header>
             <ol class="grid grid--4 steps pipeline sys-grid" data-reveal-group>
-                <li class="sys-panel"><span class="sys-n caption-4">01</span><h3 class="title-2">Sample</h3><p class="body-6">Every sensor, read and timestamped.</p><span class="spec-tag">ESP32-S3</span></li>
+                <li class="sys-panel"><span class="sys-n caption-4">01</span><h3 class="title-2">Sample</h3><p class="body-6">Every sensor, read and timestamped.</p><span class="spec-tag">ESP32-C3</span></li>
                 <li class="sys-panel"><span class="sys-n caption-4">02</span><h3 class="title-2">Summarise</h3><p class="body-6">Short windows become levels, slopes and variability.</p><span class="spec-tag">Windowed features</span></li>
                 <li class="sys-panel"><span class="sys-n caption-4">03</span><h3 class="title-2">Classify</h3><p class="body-6">A voting ensemble, run locally.</p><span class="spec-tag">scikit-learn</span></li>
                 <li class="sys-panel"><span class="sys-n caption-4">04</span><h3 class="title-2">Report</h3><p class="body-6">Baseline, elevated or high, with confidence.</p><span class="spec-tag">Streamlit dashboard</span></li>
@@ -325,14 +325,14 @@
             </header>
             <div class="sensor-table" data-reveal data-reveal-group>
                 <div class="sensor-row sensor-row--head caption-4" aria-hidden="true"><span>What</span><span>Part</span><span>Job</span><span>Status</span></div>
-                <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">The brain</h3></div><code class="caption-2">XIAO ESP32-S3</code><p class="body-6">Reads every sensor.</p><span class="pill pill--live caption-4">Working</span></div>
+                <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">The brain</h3></div><code class="caption-2">XIAO ESP32-C3</code><p class="body-6">Reads every sensor.</p><span class="pill pill--live caption-4">Working</span></div>
                 <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Skin conductance (EDA)</h3><canvas class="sig-trace sig-trace--row" data-signal="eda" aria-hidden="true"></canvas></div><code class="caption-2">GSR &rarr; ADS1115</code><p class="body-6">Sweat rises under stress, often&nbsp;first.</p><span class="pill caption-4">MVP&nbsp;2</span></div>
                 <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Heart rate &amp; HRV</h3><canvas class="sig-trace sig-trace--row" data-signal="hr" aria-hidden="true"></canvas></div><code class="caption-2">MAX30102</code><p class="body-6">Pulse, and how much beat gaps&nbsp;vary.</p><span class="pill caption-4">MVP&nbsp;2</span></div>
                 <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Skin temperature</h3><canvas class="sig-trace sig-trace--row" data-signal="temp" aria-hidden="true"></canvas></div><code class="caption-2">TMP117</code><p class="body-6">Hands cool slightly under&nbsp;stress.</p><span class="pill caption-4">MVP&nbsp;2</span></div>
                 <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Motion</h3><canvas class="sig-trace sig-trace--row" data-signal="motion" aria-hidden="true"></canvas></div><code class="caption-2">MPU6050</code><p class="body-6">Tells walking from sitting&nbsp;still.</p><span class="pill caption-4">MVP&nbsp;2</span></div>
                 <div class="sensor-row"><div class="sensor-name"><h3 class="title-3">Room</h3><canvas class="sig-trace sig-trace--row" data-signal="env" aria-hidden="true"></canvas></div><code class="caption-2">BME280</code><p class="body-6">So a warm room isn&rsquo;t read as&nbsp;stress.</p><span class="pill pill--live caption-4">Working</span></div>
                 <dl class="parts-foot">
-                    <div><dt>Bus</dt><dd>I&sup2;C &middot; SDA GPIO&nbsp;8 &middot; SCL GPIO&nbsp;9 &middot; 3.3&nbsp;V</dd></div>
+                    <div><dt>Bus</dt><dd>I&sup2;C &middot; SDA GPIO&nbsp;9 &middot; SCL GPIO&nbsp;8 &middot; 3.3&nbsp;V</dd></div>
                     <div><dt>Also on the rig</dt><dd>Finger electrodes &middot; microSD (SPI) &middot; breadboard &middot; power&nbsp;bank</dd></div>
                 </dl>
             </div>
@@ -392,7 +392,7 @@
                         <article class="hw-chapter" data-hw-current="false" data-shot-start="688" data-shot-end="898" data-start="688" data-end="886" data-rail="The brain">
                             <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;03</p>
                             <h3 class="hw-title">The brain</h3>
-                            <div class="hw-plate"><p class="hw-caption">ESP32-S3 / ACQUISITION, CONTROL AND WI-FI</p></div>
+                            <div class="hw-plate"><p class="hw-caption">ESP32-C3 / ACQUISITION, CONTROL AND WI-FI</p></div>
                         </article>
                         <article class="hw-chapter" data-hw-current="false" data-shot-start="898" data-shot-end="1198" data-start="898" data-end="1194" data-rail="Sensor highway">
                             <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;04</p>
@@ -400,16 +400,16 @@
                         </article>
                         <article class="hw-chapter" data-hw-current="false" data-shot-start="1198" data-shot-end="1498" data-start="1198" data-end="1486" data-rail="GSR data path">
                             <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;05</p>
-                            <div class="hw-plate"><p class="hw-caption">ELECTRODES&nbsp;&nbsp;&gt;&nbsp;&nbsp;GSR&nbsp;&nbsp;&gt;&nbsp;&nbsp;ADS1115 A0&nbsp;&nbsp;&gt;&nbsp;&nbsp;I2C&nbsp;&nbsp;&gt;&nbsp;&nbsp;ESP32-S3</p></div>
+                            <div class="hw-plate"><p class="hw-caption">ELECTRODES&nbsp;&nbsp;&gt;&nbsp;&nbsp;GSR&nbsp;&nbsp;&gt;&nbsp;&nbsp;ADS1115 A0&nbsp;&nbsp;&gt;&nbsp;&nbsp;I2C&nbsp;&nbsp;&gt;&nbsp;&nbsp;ESP32-C3</p></div>
                         </article>
                         <article class="hw-chapter" data-hw-current="false" data-shot-start="1498" data-shot-end="1678" data-start="1498" data-end="1666" data-rail="Storage">
                             <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;06</p>
-                            <div class="hw-plate"><p class="hw-caption">ESP32-S3&nbsp;&nbsp;&gt;&nbsp;&nbsp;DEDICATED SPI&nbsp;&nbsp;&gt;&nbsp;&nbsp;microSD</p></div>
+                            <div class="hw-plate"><p class="hw-caption">ESP32-C3&nbsp;&nbsp;&gt;&nbsp;&nbsp;DEDICATED SPI&nbsp;&nbsp;&gt;&nbsp;&nbsp;microSD</p></div>
                         </article>
                         <article class="hw-chapter" data-hw-current="false" data-shot-start="1678" data-shot-end="1948" data-start="1678" data-end="1936" data-rail="Wi-Fi">
                             <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;07</p>
                             <h3 class="hw-title">Connected, wirelessly</h3>
-                            <div class="hw-plate"><p class="hw-caption">ESP32-S3&nbsp;&nbsp;&gt;&nbsp;&nbsp;WI-FI&nbsp;&nbsp;&gt;&nbsp;&nbsp;LAPTOP</p></div>
+                            <div class="hw-plate"><p class="hw-caption">ESP32-C3&nbsp;&nbsp;&gt;&nbsp;&nbsp;WI-FI&nbsp;&nbsp;&gt;&nbsp;&nbsp;LAPTOP</p></div>
                         </article>
                         <article class="hw-chapter" data-hw-current="false" data-shot-start="1948" data-shot-end="2248" data-start="0" data-end="0" data-rail="Laptop">
                             <p class="hw-sr">The laptop shows the Pathos IoT v1 software: Live Instrument, Model Study, Source Data and Diagnostics.</p>
@@ -417,7 +417,7 @@
                         <article class="hw-chapter" data-hw-current="false" data-shot-start="2248" data-shot-end="2518" data-start="2248" data-end="2506" data-rail="Full pipeline">
                             <p class="hw-eyebrow">Pathos IoT&nbsp;&nbsp;/&nbsp;&nbsp;09</p>
                             <h3 class="hw-title">The complete pipeline</h3>
-                            <div class="hw-plate"><p class="hw-caption">SENSORS &gt; ESP32-S3 &gt; WI-FI &gt; PROCESSING &gt; V4 &gt; DASHBOARD</p></div>
+                            <div class="hw-plate"><p class="hw-caption">SENSORS &gt; ESP32-C3 &gt; WI-FI &gt; PROCESSING &gt; V4 &gt; DASHBOARD</p></div>
                         </article>
                         <article class="hw-chapter hw-chapter--final" data-hw-current="false" data-shot-start="2518" data-shot-end="2881" data-start="2598" data-end="2881" data-rail="Reassembly">
                             <h3 class="hw-title hw-title--final">Pathos IoT</h3>

@@ -20,7 +20,7 @@ Portrait photographs are shown in full with captions below the image.
 
 | Filename | Which photo | Caption shown |
 |---|---|---|
-| `mvp1-hardware.webp` | Close-up of the breadboard: XIAO ESP32-S3 wired to the purple GY-BME/P280 module | **The board** |
+| `mvp1-hardware.webp` | Close-up of the breadboard: XIAO ESP32-C3 (shield reads "Model: XIAO-ESP32-C3") wired to the purple GY-BME/P280 module | **The board** |
 | `mvp1-dashboard.webp` | The laptop screen close-up — Controls sidebar, live humidity/temperature tiles, the "Sad" inference card | **Live inference** |
 | `mvp1-bench.webp` | The breadboard next to the open laptop running the dashboard | **End to end** |
 | `mvp1-demo.webp` | Presenting the device with someone's hands on it (the framed/tilted photo) | **In someone's hands** |

@@ -42,7 +42,7 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) process
   const pt = await p.evaluate(() => { window.pathosPrototype.sync(); const { scene, camera } = window.pathosPrototype.debug; const T = camera.position.constructor; const o = scene.getObjectByName('ESP32_S3'); let m = null; o.traverse(c => { if (!m && c.isMesh) m = c; }); m.geometry.computeBoundingBox(); const c = m.geometry.boundingBox.getCenter(new T()); m.localToWorld(c); c.project(camera); const r = document.getElementById('hwView').getBoundingClientRect(); return [r.left + (c.x * 0.5 + 0.5) * r.width, r.top + (-c.y * 0.5 + 0.5) * r.height]; });
   await p.mouse.click(pt[0], pt[1]); await p.waitForTimeout(800);
   let st = await p.evaluate(() => ({ ...window.pathosPrototype.state, shown: !document.getElementById('hwLabel').hidden, text: document.querySelector('#hwLabel strong').textContent }));
-  ok(st.shown && st.label === 'ESP32-S3', `click on the ESP32 labels it: ${st.text}`);
+  ok(st.shown && st.label === 'XIAO ESP32-C3', `click on the ESP32 labels it: ${st.text}`);
   ok(same(base, await pose()), 'labelling does not move the film');
   await p.waitForTimeout(5200); await p.screenshot({ timeout: 180000, path: 'deliverables/pathos-hardware/label.png', clip: { x: v.x, y: v.y, width: v.width, height: v.height } });
   await p.mouse.click(...at(0.06, 0.62)); await p.waitForTimeout(500);
@@ -91,7 +91,7 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) process
   await q.mouse.click(pt[0], pt[1]);
   await q.waitForFunction(() => !document.getElementById('hwLabel').hidden, undefined, { timeout: 300000 });
   const lbl = await q.evaluate(() => window.pathosPrototype.state.label);
-  ok(early && lbl === 'ESP32-S3', `first click, before the live scene loads, labels the part once ready: ${lbl}`);
+  ok(early && lbl === 'XIAO ESP32-C3', `first click, before the live scene loads, labels the part once ready: ${lbl}`);
 
   ok(errs.length === 0, 'no errors ' + errs.join(' | '));
   await b.close();
