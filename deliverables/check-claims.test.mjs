@@ -1,9 +1,9 @@
 // Tests for the B03 claims contract checker. Node built-ins only.
 // Run: node --test deliverables/check-claims.test.mjs
 //
-// The "shipped site" test is the gate: it fails until the public copy obeys
-// deliverables/claims-contract.json (see REWRITE.md). Every other test uses
-// throwaway fixtures and must pass.
+// The "shipped site" test is the gate: the public copy must obey
+// deliverables/claims-contract.json (see REWRITE.md). The other tests use
+// throwaway fixtures.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -160,7 +160,13 @@ describe('fails loudly on bad input (exit 2)', () => {
   });
 });
 
-// Gate: the real public copy. Fails today (23 claims; see REWRITE.md) until the rewrite is approved and applied.
+test('the contract scans the publicly served build baseline and the generated page', () => {
+  for (const f of ['index.html', 'deliverables/original-page.html', 'hardware.html']) assert.ok(REAL.scan.htmlFiles.includes(f), f);
+  const res = run({ root: DEFAULT_ROOT, contract: DEFAULT_CONTRACT });
+  assert.ok(res.files.includes('deliverables/original-page.html'));
+});
+
+// Gate: the real public copy. Before B03 it reported 23 claims; REWRITE.md lists the fixes, applied with Rahul's approval.
 test('shipped site obeys the claims contract', () => {
   const res = run({ root: DEFAULT_ROOT, contract: DEFAULT_CONTRACT });
   const f = fails(res);

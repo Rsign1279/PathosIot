@@ -1,6 +1,6 @@
 # B03 rewrite checklist: public copy vs the claims contract
 
-Status: **proposal only. Nothing here is applied to the repo.** Rewording the live site changes the public pitch, and `PathosIot/main` auto-deploys to Vercel, so these edits need Rahul's explicit yes before they land.
+Status: **the 18 Required rows are applied** (Rahul approved on Dec 1, 2026, 7:47 AM CT): edited directly in `deliverables/original-page.html`, `index.html` regenerated with `build-integrated.cjs` (its hero `replace` calls, formerly lines 103–104, removed per note 2). The Advisory rows are not applied. The line numbers below describe the tree *before* the edits.
 
 Generated against branch `b03-claims-contract` on top of B02 (`1fac32b`). Line numbers are for that tree. `node deliverables/check-claims.mjs` reports **23 failing claims** today (11 in `index.html`, 12 in `deliverables/original-page.html`); applying every row in "Required" makes it pass (0 failing). The wording follows `claims-contract.json` → `allowedStatements` and quotes no accuracy figure.
 

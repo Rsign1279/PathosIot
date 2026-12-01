@@ -47,8 +47,14 @@ Inside the passages, all original content and interactions remain:
 - The founder's biography, role, photo, five credentials, and LinkedIn.
 - All four original FAQ questions and answers.
 
-`deliverables/original-page.html` retains the exact original markup from
-commit `6cfb566` so content preservation is directly auditable.
+`deliverables/original-page.html` retains the original markup from
+commit `6cfb566` so content preservation is directly auditable. The one
+exception is backlog B03: the public-copy claims listed in
+`deliverables/REWRITE.md` (model type, on-device/offline wording, MVP 2
+sensors stated as current, an unbacked accuracy figure) were corrected in
+the baseline itself, with Rahul's approval, and
+`node deliverables/check-claims.mjs` (contract in
+`deliverables/claims-contract.json`) keeps them from coming back.
 
 ## Implementation
 

@@ -217,7 +217,8 @@ then narrowly adapted to the dark planetary passages and full-width media.
 The bounded hardware cache, local fonts, deferred films and visibility-based
 rendering keep the complete page economical.
 
-`deliverables/original-page.html` stores exact original markup, and
+`deliverables/original-page.html` stores the original markup (with the B03
+claims corrections from `deliverables/REWRITE.md` applied in place), and
 `deliverables/verify-integrated.cjs` checks section text, collection counts,
 scope, assets, anchors and interaction contracts. This entry supersedes
 the earlier replacement-page architecture described below.

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="PATHOS is a research prototype that reads skin conductance, pulse, skin temperature and motion to explore stress patterns. Not a medical device.">
+    <meta name="description" content="PATHOS is a stress-awareness research prototype. Version one streams ESP32 and BME280 room readings to a laptop demo over USB; body sensors are planned for MVP 2. Not a medical device.">
     <meta name="theme-color" content="#f3e9e1">
     <title>PATHOS · stress awareness from the body's own signals</title>
     <link rel="canonical" href="https://pathos-landing-tau.vercel.app/">
@@ -11,16 +11,16 @@
     <meta property="og:site_name" content="PATHOS">
     <meta property="og:url" content="https://pathos-landing-tau.vercel.app/">
     <meta property="og:title" content="PATHOS · stress awareness from the body&#x27;s own signals">
-    <meta property="og:description" content="PATHOS is a research prototype that reads skin conductance, pulse, skin temperature and motion to explore stress patterns. Not a medical device.">
+    <meta property="og:description" content="PATHOS is a stress-awareness research prototype. Version one streams ESP32 and BME280 room readings to a laptop demo over USB; body sensors are planned for MVP 2. Not a medical device.">
     <meta property="og:image" content="https://pathos-landing-tau.vercel.app/assets/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="PATHOS: see stress building before it spills over. A render of the breadboard rig beside a laptop running the PATHOS dashboard.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PATHOS · stress awareness from the body&#x27;s own signals">
-    <meta name="twitter:description" content="PATHOS is a research prototype that reads skin conductance, pulse, skin temperature and motion to explore stress patterns. Not a medical device.">
+    <meta name="twitter:description" content="PATHOS is a stress-awareness research prototype. Version one streams ESP32 and BME280 room readings to a laptop demo over USB; body sensors are planned for MVP 2. Not a medical device.">
     <meta name="twitter:image" content="https://pathos-landing-tau.vercel.app/assets/og-image.jpg">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is PATHOS a medical device?", "acceptedAnswer": {"@type": "Answer", "text": "No. It’s a wellness awareness project. It doesn’t diagnose and isn’t a substitute for care."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Nonverbal and neurodivergent people, and the caregivers, teachers and therapists around them."}}, {"@type": "Question", "name": "Where does the data go?", "acceptedAnswer": {"@type": "Answer", "text": "It stays local: the model runs on the device. In MVP 2, caregivers get alerts over the network."}}, {"@type": "Question", "name": "Can I try it or help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Email us to try a demo, bring PATHOS to your community or help build it."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is PATHOS a medical device?", "acceptedAnswer": {"@type": "Answer", "text": "No. It’s a wellness awareness project. It doesn’t diagnose and isn’t a substitute for care."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Nonverbal and neurodivergent people, and the caregivers, teachers and therapists around them."}}, {"@type": "Question", "name": "Where does the data go?", "acceptedAnswer": {"@type": "Answer", "text": "The version one demo runs on a laptop: the ESP32 sends readings over USB and the model runs in the local app. An optional narrator sends the latest readings to Groq’s cloud API, so that feature needs the internet. In MVP 2, caregivers get alerts over the network."}}, {"@type": "Question", "name": "Can I try it or help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Email us to try a demo, bring PATHOS to your community or help build it."}}]}</script>
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -96,8 +96,8 @@
             </h1>
             <div class="hero-foot" data-intro="2">
                 <p class="hero-sub">
-                    PATHOS reads skin conductance, heart rhythm, skin temperature and motion,
-                    with under $25 of parts.
+                    PATHOS explores skin conductance, heart rhythm, skin temperature and motion,
+                    with under $25 of parts. <span class="hero-research-status">Research prototype · Body sensors in development for MVP 2.</span>
                 </p>
                 <div class="hero-cta">
                     <a href="#product" class="btn btn-dark">See the build</a>
@@ -133,7 +133,7 @@
     <!-- 2a. The PATHOS film: 44 seconds, driven by scroll (film.js) -->
     <section id="film" class="film" aria-labelledby="filmTitle">
         <h2 class="sr-only" id="filmTitle">PATHOS in 44 seconds</h2>
-        <p class="sr-only">A silent film that plays on its own. Stress builds in the body before people can say it. PATHOS senses skin conductance and temperature, streams the signals to the model and shows the result live. It cites 93.72% accuracy on the WESAD dataset with each person held out in turn, not yet measured on PATHOS hardware, and the SkillsUSA top 10 finish, then invites you to collaborate.</p>
+        <p class="sr-only">A silent film that plays on its own. Stress builds in the body before people can say it. Version one streams room readings from an ESP32 and BME280 to a model on a laptop and shows the result live; body sensors are planned for MVP 2. It notes the SkillsUSA top 10 finish, then invites you to collaborate.</p>
         <div class="film-stage" id="filmStage">
             <video class="film-video" id="filmVideo" src="assets/film/film-1080.mp4?v=2" poster="assets/film/stills/p-00.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
             <div class="film-scrub" aria-hidden="true"><span id="filmScrub"></span></div>
@@ -250,7 +250,7 @@
             <div class="grid grid--4 feats" data-reveal-group>
                 <a class="feat" href="#philosophy"><span class="feat-viz"><svg viewBox="0 0 120 56" aria-hidden="true"><g class="fv-waves"><path class="fv-w1" d="M0 30 Q10 17 20 30 Q30 43 40 30 Q50 17 60 30 Q70 43 80 30 Q90 17 100 30 Q110 43 120 30 Q130 17 140 30 Q150 43 160 30 Q170 17 180 30 Q190 43 200 30 Q210 17 220 30 Q230 43 240 30 Q250 17 260 30 Q270 43 280 30 Q290 17 300 30 Q310 43 320 30 Q330 17 340 30 Q350 43 360 30"/><path class="fv-w2" d="M0 34 Q15 24 30 34 Q45 44 60 34 Q75 24 90 34 Q105 44 120 34 Q135 24 150 34 Q165 44 180 34 Q195 24 210 34 Q225 44 240 34 Q255 24 270 34 Q285 44 300 34 Q315 24 330 34 Q345 44 360 34"/><path class="fv-w3" d="M0 26 Q20 19 40 26 Q60 33 80 26 Q100 19 120 26 Q140 33 160 26 Q180 19 200 26 Q220 33 240 26 Q260 19 280 26 Q300 33 320 26 Q340 19 360 26"/></g><line class="fv-now" x1="96" y1="6" x2="96" y2="50"/></svg></span><span class="feat-n caption-4">01</span><h3 class="title-2">Reads five signals together</h3><p class="body-6">One odd reading never raises a flag.</p><span class="feat-more body-5">See how &rarr;</span></a>
                 <a class="feat" href="#sensors"><span class="feat-viz"><svg viewBox="0 0 120 56" aria-hidden="true"><text class="fv-t" x="0" y="13">$200+</text><rect class="fv-bar fv-bar--grey" x="0" y="18" width="120" height="9" rx="3"/><text class="fv-t fv-t--gold" x="0" y="42">under $25</text><rect class="fv-bar fv-bar--gold" x="0" y="46" width="14" height="9" rx="3"/></svg></span><span class="feat-n caption-4">02</span><h3 class="title-2">Under $25 of parts</h3><p class="body-6">Standard sensors on one shared bus.</p><span class="feat-more body-5">See how &rarr;</span></a>
-                <a class="feat" href="#ai"><span class="feat-viz"><svg viewBox="0 0 120 56" aria-hidden="true"><g class="fv-chip"><rect x="42" y="10" width="36" height="36" rx="5"/><path d="M48 4v6M56 4v6M64 4v6M72 4v6M48 46v6M56 46v6M64 46v6M72 46v6M36 16h6M36 24h6M36 32h6M36 40h6M78 16h6M78 24h6M78 32h6M78 40h6"/></g><circle class="fv-ring" cx="60" cy="28" r="9"/><circle class="fv-ring fv-ring--2" cx="60" cy="28" r="9"/><circle class="fv-core" cx="60" cy="28" r="4"/></svg></span><span class="feat-n caption-4">03</span><h3 class="title-2">Runs on the device</h3><p class="body-6">The model needs no internet.</p><span class="feat-more body-5">See how &rarr;</span></a>
+                <a class="feat" href="#ai"><span class="feat-viz"><svg viewBox="0 0 120 56" aria-hidden="true"><g class="fv-chip"><rect x="42" y="10" width="36" height="36" rx="5"/><path d="M48 4v6M56 4v6M64 4v6M72 4v6M48 46v6M56 46v6M64 46v6M72 46v6M36 16h6M36 24h6M36 32h6M36 40h6M78 16h6M78 24h6M78 32h6M78 40h6"/></g><circle class="fv-ring" cx="60" cy="28" r="9"/><circle class="fv-ring fv-ring--2" cx="60" cy="28" r="9"/><circle class="fv-core" cx="60" cy="28" r="4"/></svg></span><span class="feat-n caption-4">03</span><h3 class="title-2">Runs on a laptop</h3><p class="body-6">The model runs in the local app; only the optional narrator goes online.</p><span class="feat-more body-5">See how &rarr;</span></a>
                 <a class="feat" href="#prototype"><span class="feat-viz"><div class="fv-cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></span><span class="feat-n caption-4">04</span><h3 class="title-2">Every part, in 3D</h3><p class="body-6">Take the rig apart, skin to dashboard.</p><span class="feat-more body-5">See how &rarr;</span></a>
             </div>
         </div>
@@ -310,7 +310,7 @@
             <ol class="grid grid--4 steps pipeline sys-grid" data-reveal-group>
                 <li class="sys-panel"><span class="sys-n caption-4">01</span><h3 class="title-2">Sample</h3><p class="body-6">Every sensor, read and timestamped.</p><span class="spec-tag">ESP32-S3</span></li>
                 <li class="sys-panel"><span class="sys-n caption-4">02</span><h3 class="title-2">Summarise</h3><p class="body-6">Short windows become levels, slopes and variability.</p><span class="spec-tag">Windowed features</span></li>
-                <li class="sys-panel"><span class="sys-n caption-4">03</span><h3 class="title-2">Classify</h3><p class="body-6">A voting ensemble, run locally.</p><span class="spec-tag">scikit-learn</span></li>
+                <li class="sys-panel"><span class="sys-n caption-4">03</span><h3 class="title-2">Classify</h3><p class="body-6">A small PyTorch network (3&rarr;64&rarr;64&rarr;1), run locally.</p><span class="spec-tag">PyTorch</span></li>
                 <li class="sys-panel"><span class="sys-n caption-4">04</span><h3 class="title-2">Report</h3><p class="body-6">Baseline, elevated or high, with confidence.</p><span class="spec-tag">Streamlit dashboard</span></li>
             </ol>
             <aside class="sys-note" data-reveal>
@@ -647,7 +647,7 @@
             <div class="faq-list" data-reveal-group>
                 <details class="faq-item" open><summary><span class="title-2">Is PATHOS a medical device?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p class="body-3">No. It&rsquo;s a wellness awareness project. It doesn&rsquo;t diagnose and isn&rsquo;t a substitute for&nbsp;care.</p></div></details>
                 <details class="faq-item"><summary><span class="title-2">Who is it for?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p class="body-3">Nonverbal and neurodivergent people, and the caregivers, teachers and therapists around them.</p></div></details>
-                <details class="faq-item"><summary><span class="title-2">Where does the data go?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p class="body-3">It stays local: the model runs on the device. In MVP 2, caregivers get alerts over the network.</p></div></details>
+                <details class="faq-item"><summary><span class="title-2">Where does the data go?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p class="body-3">The version one demo runs on a laptop: the ESP32 sends readings over USB and the model runs in the local app. An optional narrator sends the latest readings to Groq&rsquo;s cloud API, so that feature needs the internet. In MVP 2, caregivers get alerts over the network.</p></div></details>
                 <details class="faq-item"><summary><span class="title-2">Can I try it or help?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p class="body-3">Yes. Email us to try a demo, bring PATHOS to your community or help build it.</p></div></details>
             </div>
         </div>

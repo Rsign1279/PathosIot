@@ -100,8 +100,8 @@ html=html.replace(/<video class="hero-video"([^>]*)autoplay ([^>]*)preload="auto
 html=html.replace(/<video class="film-video"([^>]*)autoplay ([^>]*)preload="auto"/, '<video class="film-video"$1$2preload="none" controls');
 // The native video controls already include a timeline; omit the old extra bar.
 html=html.replace(/\s*<div class="film-scrub"[^>]*><span id="filmScrub"><\/span><\/div>/,'');
-html=html.replace('PATHOS reads skin conductance, heart rhythm, skin temperature and motion,','PATHOS explores skin conductance, heart rhythm, skin temperature and motion,');
-html=html.replace('with under $25 of parts.','with under $25 of parts. <span class="hero-research-status">Research prototype · Body sensors in development for MVP 2.</span>');
+// B03: the baseline hero now carries the 'explores' wording and the MVP 2 status span itself
+// (deliverables/original-page.html edited with Rahul's approval), so no hero rewrite happens here.
 html=html.replace('<form class="contact-form" id="contactForm" action="https://formsubmit.co/ajax/rsignsv1279@gmail.com" method="post" novalidate>', '<form class="contact-form" id="contactForm" action="https://formsubmit.co/rsignsv1279@gmail.com" data-ajax-action="https://formsubmit.co/ajax/rsignsv1279@gmail.com" method="post">');
 const importerStart=html.indexOf('    <script type="module">',html.indexOf('src="hero.js"'));
 const importerEnd=html.indexOf('</script>',importerStart)+9;
