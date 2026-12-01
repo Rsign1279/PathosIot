@@ -1,0 +1,32 @@
+name: External link check
+
+# Backlog B01: fail when an external link on the site or in a README is broken
+# (4xx/5xx, network error after retries) or redirects off its expected host.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 14 * * 1' # Mondays 14:17 UTC (08:17 CST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Unit tests (offline, local servers)
+        run: node --test deliverables/check-links.test.mjs
+      - name: Check external links
+        run: node deliverables/check-links.mjs

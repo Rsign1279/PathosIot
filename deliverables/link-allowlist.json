@@ -1,0 +1,25 @@
+{
+  "$comment": "Expected final destinations for every external host linked from index.html, privacy.html, hardware.html and README*.md. A link fails if its host has no entry (UNLISTED) or if it ends, after redirects, on a host not in `final` (OFFSITE). `acceptStatus` turns a known bot-block status into a warning instead of a failure. Per-URL entries under `urls` override host entries.",
+  "hosts": {
+    "pathosiot.vercel.app": { "final": ["pathosiot.vercel.app"] },
+    "pathos-landing-2.vercel.app": { "final": ["pathos-landing-2.vercel.app"] },
+    "github.com": { "final": ["github.com"] },
+    "formsubmit.co": { "final": ["formsubmit.co"] },
+    "www.linkedin.com": {
+      "final": ["www.linkedin.com", "linkedin.com"],
+      "acceptStatus": [999],
+      "note": "LinkedIn answers automated clients with status 999; the profile cannot be verified by a bot, so this is reported as a warning"
+    },
+    "ubi29.informatik.uni-siegen.de": { "final": ["ubi29.informatik.uni-siegen.de"] },
+    "www.aimnwa.org": { "final": ["www.aimnwa.org"] },
+    "ubicomp.eti.uni-siegen.de": {
+      "final": ["ubicomp.eti.uni-siegen.de", "ubi29.informatik.uni-siegen.de"],
+      "note": "Legacy WESAD host (HTTP 404 since at least Nov 29, 2026). Kept so an old link fails on its status, not as UNLISTED."
+    },
+    "autisminvolvesme.org": {
+      "final": ["autisminvolvesme.org", "www.autisminvolvesme.org"],
+      "note": "Legacy Autism Involves Me domain; it now redirects to unrelated sites. AIM's current site is www.aimnwa.org."
+    }
+  },
+  "urls": {}
+}
