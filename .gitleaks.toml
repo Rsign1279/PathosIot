@@ -1,0 +1,46 @@
+# Pathos secret-scan config (B09).
+# Extends the gitleaks default rule set (v8.30.1) and adds a Groq rule,
+# which the defaults do not include (no gsk_ / groq rule in that version).
+# Also adds a prefix-based OpenAI-style net for long sk- / sk-proj- tokens
+# that lack the classic T3BlbkFJ marker the default openai-api-key rule
+# requires. The default openai-api-key rule is still inherited.
+#
+# Allow-list is narrow on purpose:
+#   - .env.example is ignored ONLY when the captured secret is empty or an
+#     obvious placeholder (condition = "AND"; the default OR would ignore
+#     any secret in that path).
+#   - No blanket path ignores for notebooks, .env.local, or other env files.
+# A real key in .env.example must still fail the scan.
+
+title = "Pathos gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "groq-api-key"
+description = "Found a Groq API key (gsk_ prefix), which could allow unauthorized use of Groq inference."
+regex = '''\b(gsk_[A-Za-z0-9]{48,})(?:[\x60'"\s;]|\\[nr]|$)'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["gsk_"]
+tags = ["groq", "api-key"]
+
+[[rules]]
+id = "openai-api-key-prefix"
+description = "Found an OpenAI-style API key (sk-, sk-proj-, sk-svcacct-, or sk-admin- prefix) with a long token."
+regex = '''\b(sk-(?:proj|svcacct|admin)-[A-Za-z0-9_\-]{40,}|sk-[A-Za-z0-9]{40,})(?:[\x60'"\s;]|\\[nr]|$)'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["sk-"]
+tags = ["openai", "api-key"]
+
+[[allowlists]]
+description = "Allow empty or obvious placeholder values in .env.example only"
+condition = "AND"
+paths = ['''(?:^|/)\.env\.example$''']
+regexTarget = "secret"
+regexes = [
+  '''^$''',
+  '''^(?i)(?:your[_-]?api[_-]?key(?:_here)?|your[_-]?key[_-]?here|changeme|change[_-]?me|placeholder|x{3,}|example(?:[_-]?key)?|insert[_-]?key[_-]?here|replace[_-]?me|<[^>]{0,40}>)$''',
+]
