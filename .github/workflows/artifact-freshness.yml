@@ -1,0 +1,56 @@
+name: Artifact freshness
+
+# Backlog B08: rerun the CSS/page generators and fail if the committed
+# artifacts are stale, missing, or untracked. PathosIot main auto-deploys on
+# Vercel; this workflow is a check only. It does not change Vercel or deploy
+# settings, add required checks, or add branch protection.
+#
+# Generators:
+#   node deliverables/build-integrated.cjs
+#     reads deliverables/original-page.html (plus link and hardware-copy
+#     fixes, and the stylesheets listed in the script) and writes index.html
+#     and integrated.css. It also syncs hardware.html from the in-memory page.
+#   node deliverables/sync-hardware-page.cjs
+#     copies the generated #prototype section from index.html into
+#     hardware.html (and points that page at integrated.css).
+#
+# index.html is included because the same generator writes it, and it is the
+# auto-deployed landing page. This is complementary to B04's
+# deliverables/verify-integrated.cjs, which never reruns the generator and
+# instead audits content/policy of the committed pages. A stale but
+# policy-compliant page can pass B04 and fail B08; a freshly generated page
+# that dropped required content can pass B08 and fail B04.
+#
+# The hardware poster (deliverables/build-hardware-poster.cjs) is left out
+# of this job (needs Playwright/Pillow; backlog says scheduled/manual later).
+#
+# Workflow/job/concurrency names are unique versus claims-check, secret-scan,
+# hardware-contract, link-check, and the local B04 verify.yml and B11
+# firmware-compile.yml workflows.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artifact-freshness-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generated-artifacts:
+    name: generated artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Check generated artifacts are fresh
+        run: bash scripts/check-artifact-freshness.sh

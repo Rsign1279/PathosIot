@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Optional pre-commit hook for PathosIot generated-artifact freshness (B08).
+# Install (not auto-installed): ln -sf ../../scripts/hooks/pre-commit .git/hooks/pre-commit
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+exec "$ROOT/scripts/check-artifact-freshness.sh"
